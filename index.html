@@ -1,0 +1,3314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Академический календарь АУНГ 2026–2027</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #eef2f7;
+      --bg-hover: #e5ebf4;
+      --border: #dce2ec;
+      --border-strong: #c5cfdf;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: rgba(29, 78, 216, 0.11);
+      --primary-border: rgba(29, 78, 216, 0.28);
+      --accent-today: #dc2626;
+      --accent-today-soft: rgba(220, 38, 38, 0.12);
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --holiday-bg: #ffe4e6;
+      --holiday-border: #fb7185;
+      --holiday-text: #be123c;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      /* Category palette */
+      --cat-orient_reg: #0284c7;
+      --cat-theory_nir: #2563eb;
+      --cat-rk: #d97706;
+      --cat-practice: #059669;
+      --cat-session: #7c3aed;
+      --cat-fx: #dc2626;
+      --cat-iga: #be185d;
+      --cat-holidays: #0d9488;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elevated: #11192c;
+      --bg-subtle: #182238;
+      --bg-hover: #212e4a;
+      --border: #25334f;
+      --border-strong: #34476b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(96, 165, 250, 0.15);
+      --primary-border: rgba(96, 165, 250, 0.35);
+      --accent-today: #f87171;
+      --accent-today-soft: rgba(248, 113, 113, 0.16);
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --warn-border: #f59e0b;
+      --warn-text: #fcd34d;
+      --holiday-bg: rgba(244, 63, 94, 0.16);
+      --holiday-border: #fb7185;
+      --holiday-text: #fda4af;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+
+      --cat-orient_reg: #38bdf8;
+      --cat-theory_nir: #60a5fa;
+      --cat-rk: #fbbf24;
+      --cat-practice: #34d399;
+      --cat-session: #a78bfa;
+      --cat-fx: #f87171;
+      --cat-iga: #f472b6;
+      --cat-holidays: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      font-family: inherit;
+    }
+
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    html[data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { opacity: 0.92; background: var(--primary); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Filter panel */
+    .filter-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 170px;
+      flex: 1 1 180px;
+    }
+
+    .filter-field.search-field {
+      flex: 1.5 1 240px;
+    }
+
+    .filter-field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+    }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .cat-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .cat-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--text);
+    }
+    .cat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tabs-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn:hover { background: var(--bg-subtle); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    html[data-theme="dark"] .tab-btn.active { color: #0b1120; }
+
+    .result-counter {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    /* Gantt Timeline */
+    .gantt-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 12.5px;
+    }
+
+    .gantt-scroll {
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .gantt-canvas {
+      min-width: 1180px;
+      position: relative;
+    }
+
+    .gantt-header {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .gantt-label-head {
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gantt-timeline-head {
+      position: relative;
+      height: 54px;
+    }
+
+    .month-band {
+      position: absolute;
+      top: 0;
+      height: 28px;
+      border-right: 1px solid var(--border);
+      padding: 5px 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .holiday-track {
+      position: absolute;
+      top: 28px;
+      left: 0;
+      right: 0;
+      height: 26px;
+      border-top: 1px dashed var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .holiday-pip {
+      position: absolute;
+      top: 4px;
+      height: 18px;
+      min-width: 6px;
+      border-radius: 4px;
+      background: var(--holiday-border);
+      cursor: pointer;
+      opacity: 0.9;
+    }
+
+    .holiday-pip:hover { opacity: 1; transform: scaleY(1.12); }
+
+    .gantt-group-header {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gantt-group-title {
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+
+    .gantt-group-meta {
+      padding: 9px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+      min-height: 44px;
+    }
+
+    .gantt-row:hover { background: var(--bg-subtle); }
+
+    .gantt-row-label {
+      padding: 7px 14px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .gantt-row-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .gantt-row-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .gantt-track {
+      position: relative;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .gantt-gridline {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .gantt-today-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent-today);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .gantt-today-tag {
+      position: absolute;
+      top: 32px;
+      transform: translateX(-50%);
+      background: var(--accent-today);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      z-index: 6;
+    }
+
+    .gantt-bar {
+      position: absolute;
+      height: 24px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      padding: 0 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+      transition: transform 0.12s, filter 0.12s;
+      z-index: 2;
+      min-width: 6px;
+    }
+
+    html[data-theme="dark"] .gantt-bar { color: #0b1120; font-weight: 700; }
+    .gantt-bar:hover { transform: translateY(-1px); filter: brightness(1.06); z-index: 3; }
+
+    .gantt-bar.semester-span {
+      opacity: 0.32;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.22),
+        rgba(255,255,255,0.22) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    .gantt-milestone {
+      position: absolute;
+      height: 26px;
+      border-radius: 6px;
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      cursor: pointer;
+      z-index: 3;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .gantt-milestone { border-color: #0b1120; color: #0b1120; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .badge-typo {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .badge-holiday {
+      background: var(--holiday-bg);
+      border-color: var(--holiday-border);
+      color: var(--holiday-text);
+    }
+
+    .badge-cohort-a { background: rgba(2,132,199,0.12); border-color: rgba(2,132,199,0.3); color: var(--cat-orient_reg); }
+    .badge-cohort-b { background: rgba(190,24,93,0.12); border-color: rgba(190,24,93,0.3); color: var(--cat-iga); }
+
+    /* Active-on-Date Console */
+    .console-wrap {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .date-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .preset-btn {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .console-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .console-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .console-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .period-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .period-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .period-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .period-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Monthly Calendar */
+    .month-wrap {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .month-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .month-layout {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .months-grid.single-month {
+      grid-template-columns: 1fr;
+    }
+
+    .month-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .month-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-day {
+      min-height: 36px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: var(--bg-elevated);
+      padding: 3px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.12s, background 0.12s;
+      position: relative;
+    }
+
+    .months-grid.single-month .cal-day { min-height: 76px; padding: 6px; }
+    .cal-day:hover { border-color: var(--primary); background: var(--bg-hover); }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.empty:hover { border-color: transparent; background: transparent; }
+    .cal-day.is-weekend { background: var(--bg-subtle); }
+    .cal-day.is-holiday {
+      background: var(--holiday-bg);
+      border-color: var(--holiday-border);
+    }
+    .cal-day.is-today {
+      outline: 2px solid var(--accent-today);
+      outline-offset: -2px;
+    }
+    .cal-day.is-selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .cal-day-num {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cal-day.is-holiday .cal-day-num { color: var(--holiday-text); font-weight: 700; }
+
+    .cal-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      margin-top: 2px;
+    }
+
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .day-inspector {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      position: sticky;
+      top: 14px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+
+    /* Comparison & Registry Table */
+    .table-wrap {
+      padding: 16px;
+    }
+
+    .submode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 920px;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+
+    thead th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    tbody tr:hover { background: var(--bg-subtle); }
+    tr.section-divider td {
+      background: var(--primary-soft);
+      font-weight: 700;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .matrix-cell-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 6px;
+      padding-left: 8px;
+      border-left: 3px solid var(--primary);
+    }
+    .matrix-cell-item:last-child { margin-bottom: 0; }
+
+    /* Holidays footer card */
+    .holidays-strip {
+      margin-top: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .holidays-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .holiday-item {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 620px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: popIn 0.14s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-subtle);
+    }
+
+    .modal-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .detail-kv {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+    .detail-kv .k { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+    .detail-kv .v { font-size: 13px; font-weight: 600; margin-top: 2px; }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 12px;
+      max-width: 320px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .console-columns { grid-template-columns: 1fr; }
+      .month-layout { grid-template-columns: 1fr; }
+      .months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .app-shell { padding: 10px 10px 30px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .months-grid { grid-template-columns: 1fr; }
+      .gantt-header, .gantt-group-header, .gantt-row {
+        grid-template-columns: 240px 1fr;
+      }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print mode */
+    @media print {
+      body { background: #fff !important; color: #000 !important; font-size: 11px; }
+      .app-shell { max-width: 100%; padding: 0; }
+      .topbar-actions, .filter-card, .tabs-bar, .gantt-toolbar, .date-bar, .month-controls, .submode-bar, .modal-backdrop, .tooltip {
+        display: none !important;
+      }
+      .panel, .kpi-card, .holidays-strip {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+      .gantt-scroll, .table-scroll { overflow: visible !important; }
+      .gantt-canvas { min-width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Академический календарь АУНГ • 2026–2027 учебный год</h1>
+          <div class="brand-subtitle">НАО «Атырауский университет нефти и газа имени Сафи Утебаева» • Утверждено 10.06.2026 г.</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnTheme" class="btn" type="button" title="Переключить тему">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Тёмная тема</span>
+        </button>
+        <button id="btnPrint" class="btn" type="button" title="Печать текущего вида">
+          <span>🖨️</span>
+          <span>Печать</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- Filters -->
+    <section class="filter-card" aria-label="Фильтры календаря">
+      <div class="filter-row">
+        <div class="filter-field">
+          <label for="filterLevel">Уровень обучения</label>
+          <select id="filterLevel" class="select">
+            <option value="all">Все уровни (4 календаря)</option>
+            <option value="bac">Бакалавриат</option>
+            <option value="mag_prof">Магистратура (Профильное)</option>
+            <option value="mag_npn">Магистратура (НПН)</option>
+            <option value="phd">Докторантура</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="filterCohort">Поток / Контингент</label>
+          <select id="filterCohort" class="select"></select>
+        </div>
+        <div class="filter-field">
+          <label for="filterSemester">Семестр / Период года</label>
+          <select id="filterSemester" class="select">
+            <option value="all">Весь учебный год</option>
+            <option value="autumn">Осенний семестр</option>
+            <option value="spring">Весенний семестр</option>
+            <option value="summer">Летний семестр и каникулы</option>
+          </select>
+        </div>
+        <div class="filter-field search-field">
+          <label for="filterSearch">Поиск по процессу или дате</label>
+          <input id="filterSearch" class="input" type="search" placeholder="Например: пересдача FX, практика, 17.12, РК 2..." />
+        </div>
+        <div>
+          <button id="btnResetFilters" class="btn" type="button">↺ Сбросить</button>
+        </div>
+      </div>
+      <div class="cat-chips" id="catChips"></div>
+    </section>
+
+    <!-- View Tabs -->
+    <nav class="tabs-bar" aria-label="Режимы просмотра">
+      <div class="tabs-list" role="tablist">
+        <button class="tab-btn active" data-tab="gantt" type="button" role="tab">📊 Диаграмма Ганта</button>
+        <button class="tab-btn" data-tab="console" type="button" role="tab">⚡ Активно на дату (Пульт ОР)</button>
+        <button class="tab-btn" data-tab="monthly" type="button" role="tab">🗓️ Помесячный календарь</button>
+        <button class="tab-btn" data-tab="table" type="button" role="tab">📋 Сравнительная таблица</button>
+      </div>
+      <div class="result-counter" id="resultCounter"></div>
+    </nav>
+
+    <!-- Main Dynamic View -->
+    <main class="panel" id="mainPanel"></main>
+
+    <!-- Official Holidays Strip -->
+    <section class="holidays-strip" id="holidaysStrip"></section>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="modalBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
+          <h2 id="modalTitle" style="margin:0;font-size:16px;"></h2>
+        </div>
+        <button id="modalClose" class="btn" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const YEAR_START = "2026-08-24";
+      const YEAR_END = "2027-08-31";
+
+      const LEVEL_META = {
+        bac: { id: "bac", name: "Бакалавриат", short: "Бакалавриат", docTitle: "Академический календарь — Бакалавриат (утв. 10.06.2026)" },
+        mag_prof: { id: "mag_prof", name: "Магистратура (Профильное)", short: "Маг. (Проф.)", docTitle: "Академический календарь — Магистратура, Профильное направление (утв. 10.06.2026)" },
+        mag_npn: { id: "mag_npn", name: "Магистратура (НПН)", short: "Маг. (НПН)", docTitle: "Академический календарь — Магистратура, Научно-педагогическое направление (утв. 10.06.2026)" },
+        phd: { id: "phd", name: "Докторантура", short: "Докторантура", docTitle: "Академический календарь — Докторантура (утв. 10.06.2026)" }
+      };
+
+      const CATEGORY_META = {
+        orient_reg: { id: "orient_reg", label: "Ориентация и регистрация / ИУП", color: "var(--cat-orient_reg)" },
+        theory_nir: { id: "theory_nir", label: "Теория и НИР / ЭИРМ / НИРД", color: "var(--cat-theory_nir)" },
+        rk: { id: "rk", label: "Рубежный контроль", color: "var(--cat-rk)" },
+        practice: { id: "practice", label: "Практики, стажировки и отчёты", color: "var(--cat-practice)" },
+        session: { id: "session", label: "Промежуточная и академ. аттестация", color: "var(--cat-session)" },
+        fx: { id: "fx", label: "Пересдача FX", color: "var(--cat-fx)" },
+        iga: { id: "iga", label: "Итоговая аттестация (ИГА)", color: "var(--cat-iga)" },
+        holidays: { id: "holidays", label: "Каникулы", color: "var(--cat-holidays)" }
+      };
+
+      const COHORT_OPTIONS_BY_LEVEL = {
+        all: [
+          { value: "all", label: "Все потоки и курсы" },
+          { value: "main", label: "Основные курсы / Общий поток" },
+          { value: "grad", label: "Выпускной курс" },
+          { value: "grad_winter", label: "Выпускной курс (зимний набор / ЗН 2025)" },
+          { value: "zn_7m_2026", label: "Зимний набор 7М 2026 г." },
+          { value: "first_year", label: "1 курс / 1 г.о." },
+          { value: "second_year", label: "2 г.о. (Докторантура)" },
+          { value: "senior_phd", label: "2–3 г.о. (Докторантура)" }
+        ],
+        bac: [
+          { value: "all", label: "Все потоки Бакалавриата" },
+          { value: "main", label: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО" },
+          { value: "grad", label: "Выпускной курс (в т.ч. 5+ г.о.)" }
+        ],
+        mag_prof: [
+          { value: "all", label: "Все потоки (Профильная)" },
+          { value: "first_year", label: "1 курс (Ориентация)" },
+          { value: "main", label: "Основной поток" },
+          { value: "grad", label: "Выпускной курс (осенний набор)" },
+          { value: "grad_winter", label: "Выпускной курс (зимний набор)" }
+        ],
+        mag_npn: [
+          { value: "all", label: "Все потоки (НПН)" },
+          { value: "first_year", label: "1 курс (Ориентация)" },
+          { value: "main", label: "Основной поток" },
+          { value: "grad", label: "Выпускной курс (весенний блок)" },
+          { value: "grad_winter", label: "Выпускной курс (ЗН 2025 г.)" },
+          { value: "zn_7m_2026", label: "Зимний набор (ЗН) 7М 2026 г." }
+        ],
+        phd: [
+          { value: "all", label: "Все курсы Докторантуры" },
+          { value: "main", label: "Общие периоды (Все курсы)" },
+          { value: "first_year", label: "1 г.о." },
+          { value: "second_year", label: "2 г.о." },
+          { value: "senior_phd", label: "2, 3 г.о." }
+        ]
+      };
+
+      const HOLIDAYS_DATA = [
+        { id: "hol-1", title: "День Независимости Республики Казахстан", date: "2026-12-16", endDate: "2026-12-16", transferDate: null, displayDate: "16.12.2026", note: "Государственный праздник РК" },
+        { id: "hol-2", title: "Новый год", date: "2027-01-01", endDate: "2027-01-01", transferDate: null, displayDate: "01.01.2027", note: "Праздничный день" },
+        { id: "hol-3", title: "Православное Рождество", date: "2027-01-07", endDate: "2027-01-07", transferDate: null, displayDate: "07.01.2027", note: "Выходной день" },
+        { id: "hol-4", title: "Международный женский день", date: "2027-03-08", endDate: "2027-03-08", transferDate: null, displayDate: "08.03.2027", note: "Государственный праздник РК" },
+        { id: "hol-5", title: "День Конституции", date: "2027-03-14", endDate: "2027-03-14", transferDate: "2027-03-15", displayDate: "14.03.2027 (перенос на 15.03.2027)", note: "С воскресенья 14 марта переносится на понедельник 15 марта" },
+        { id: "hol-6", title: "Наурыз мейрамы", date: "2027-03-21", endDate: "2027-03-23", transferDate: "2027-03-24", displayDate: "21.03–23.03.2027 (перенос на 24.03.2027)", note: "Воскресенье 21 марта переносится на 24 марта" },
+        { id: "hol-7", title: "Праздник единства народа Казахстана", date: "2027-05-01", endDate: "2027-05-01", transferDate: null, displayDate: "01.05.2027", note: "Государственный праздник РК" },
+        { id: "hol-8", title: "День защитника Отечества", date: "2027-05-07", endDate: "2027-05-07", transferDate: null, displayDate: "07.05.2027", note: "Государственный праздник РК" },
+        { id: "hol-9", title: "День Победы", date: "2027-05-09", endDate: "2027-05-09", transferDate: "2027-05-10", displayDate: "09.05.2027 (перенос на 10.05.2027)", note: "С воскресенья 9 мая переносится на понедельник 10 мая" },
+        { id: "hol-10", title: "День Столицы", date: "2027-07-06", endDate: "2027-07-06", transferDate: null, displayDate: "06.07.2027", note: "Государственный праздник РК" }
+      ];
+
+      // Полная база периодов строго по 4 утверждённым академическим календарям АУНГ на 2026-2027 уч. год
+      const CALENDAR_DATA = [
+        // ======================== БАКАЛАВРИАТ (ОСЕНЬ) ========================
+        {
+          id: "bac-aut-1-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 1,
+          title: "Ориентационные мероприятия для первого курса. Регистрация на учебные дисциплины. Формирование ИУП",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main", "first_year"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2026-08-24", endDate: "2026-08-28",
+          rawPeriodText: "24.08.2026-28.08.2026", typoNote: null, matrixKey: "orient"
+        },
+        {
+          id: "bac-aut-2-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 2,
+          title: "Теоретическое обучение",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2026-09-01", endDate: "2026-12-12",
+          rawPeriodText: "01.09.2026-12.12.2026", typoNote: null, matrixKey: "theory_aut"
+        },
+        {
+          id: "bac-aut-2-b", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 2,
+          title: "Теоретическое обучение",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2026-09-14", endDate: "2026-12-26",
+          rawPeriodText: "14.09.2026 – 26.12.2026", typoNote: null, matrixKey: "theory_aut"
+        },
+        {
+          id: "bac-aut-3-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 3,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "2", startDate: "2026-09-01", endDate: "2026-09-11",
+          rawPeriodText: "01.09.2026-11.09.2026", typoNote: null, matrixKey: "adddrop_aut"
+        },
+        {
+          id: "bac-aut-3-b", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 3,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "orient_reg", weeksLabel: "2", startDate: "2026-09-14", endDate: "2026-09-25",
+          rawPeriodText: "14.09.2026 – 25.09.2026", typoNote: null, matrixKey: "adddrop_aut"
+        },
+        {
+          id: "bac-aut-4-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 4,
+          title: "Профессиональная практика, сдача отчета по окончании практики",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "practice", weeksLabel: "-", startDate: "2026-09-21", endDate: "2027-07-23",
+          rawPeriodText: "21.09.2026-23.07.2027", typoNote: null, isLongPractice: true, matrixKey: "practice_aut"
+        },
+        {
+          id: "bac-aut-5-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 5,
+          title: "Рубежный контроль 1",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2026-10-12", endDate: "2026-10-17",
+          rawPeriodText: "12.10.2026-17.10.2026", typoNote: null, matrixKey: "rk1_aut"
+        },
+        {
+          id: "bac-aut-5-b", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 5,
+          title: "Рубежный контроль 1",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "rk", weeksLabel: "1", startDate: "2026-10-26", endDate: "2026-10-31",
+          rawPeriodText: "26.10.2026–31.10.2026", typoNote: null, matrixKey: "rk1_aut"
+        },
+        {
+          id: "bac-aut-6-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 6,
+          title: "Рубежный контроль 2",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2026-12-07", endDate: "2026-12-12",
+          rawPeriodText: "07.12.2026-12.12.2026", typoNote: null, matrixKey: "rk2_aut"
+        },
+        {
+          id: "bac-aut-6-b", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 6,
+          title: "Рубежный контроль 2",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "rk", weeksLabel: "1", startDate: "2026-12-21", endDate: "2026-12-26",
+          rawPeriodText: "21.12.2026–26.12.2026", typoNote: null, matrixKey: "rk2_aut"
+        },
+        {
+          id: "bac-aut-7-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 7,
+          title: "Промежуточная аттестация, в т.ч. выставление оценок за профессиональную практику",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "session", weeksLabel: "2", startDate: "2026-12-17", endDate: "2026-12-29",
+          rawPeriodText: "17.12.2026-29.12.2026", typoNote: null, matrixKey: "session_aut"
+        },
+        {
+          id: "bac-aut-7-b", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 7,
+          title: "Промежуточная аттестация, в т.ч. выставление оценок за профессиональную практику",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "session", weeksLabel: "2", startDate: "2026-12-28", endDate: "2027-01-09",
+          rawPeriodText: "28.12.2026–09.01.2027", typoNote: null, matrixKey: "session_aut"
+        },
+        {
+          id: "bac-aut-8-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 8,
+          title: "Государственный экзамен по дисциплине «История Казахстана»",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "session", weeksLabel: "2", startDate: "2026-12-17", endDate: "2026-12-29",
+          rawPeriodText: "17.12.2026-29.12.2026", typoNote: null, matrixKey: "session_aut"
+        },
+        {
+          id: "bac-aut-9-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 9,
+          title: "Период пересдачи FX осеннего семестра",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "fx", weeksLabel: "1", startDate: "2027-01-05", endDate: "2027-01-11",
+          rawPeriodText: "05.01.2027-11.01.2027", typoNote: null, matrixKey: "fx_aut"
+        },
+        {
+          id: "bac-aut-9-b", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 9,
+          title: "Период пересдачи FX осеннего семестра",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "fx", weeksLabel: "1", startDate: "2027-01-11", endDate: "2027-01-16",
+          rawPeriodText: "11.01.2027–16.01.2027", typoNote: null, matrixKey: "fx_aut"
+        },
+        {
+          id: "bac-aut-10-b", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 10,
+          title: "Итоговая аттестация для обучающихся 5-го и более годов обучения",
+          cohortLabel: "Выпускной курс (5+ г.о.)", streamCode: "B", cohortGroups: ["grad"],
+          category: "iga", weeksLabel: "1", startDate: "2027-01-05", endDate: "2027-01-09",
+          rawPeriodText: "05.01.2027–09.01.2027", typoNote: null, matrixKey: "iga_aut"
+        },
+        {
+          id: "bac-aut-11-a", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 11,
+          title: "Зимние каникулы",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "holidays", weeksLabel: "3", startDate: "2026-12-30", endDate: "2027-01-17",
+          rawPeriodText: "30.12.2026-17.01.2027", typoNote: null, matrixKey: "winter_hol"
+        },
+        {
+          id: "bac-aut-11-b", level: "bac", docSemester: "autumn", season: "autumn", rowNumber: 11,
+          title: "Зимние каникулы",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "holidays", weeksLabel: "3", startDate: "2027-01-11", endDate: "2027-01-24",
+          rawPeriodText: "11.01.2027–24.01.2027", typoNote: null, matrixKey: "winter_hol"
+        },
+
+        // ======================== БАКАЛАВРИАТ (ВЕСНА И ЛЕТО) ========================
+        {
+          id: "bac-spr-1-a", level: "bac", docSemester: "spring", season: "spring", rowNumber: 1,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "1,5", startDate: "2027-01-05", endDate: "2027-01-14",
+          rawPeriodText: "05.01.2027-14.01.2027", typoNote: null, matrixKey: "adddrop_spr"
+        },
+        {
+          id: "bac-spr-1-b", level: "bac", docSemester: "spring", season: "spring", rowNumber: 1,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "orient_reg", weeksLabel: "1,5", startDate: "2027-01-25", endDate: "2027-01-30",
+          rawPeriodText: "25.01.2027–30.01.2027", typoNote: null, matrixKey: "adddrop_spr"
+        },
+        {
+          id: "bac-spr-2-a", level: "bac", docSemester: "spring", season: "spring", rowNumber: 2,
+          title: "Теоретическое обучение",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2027-01-18", endDate: "2027-04-30",
+          rawPeriodText: "18.01.2027-30.04.2027", typoNote: null, matrixKey: "theory_spr"
+        },
+        {
+          id: "bac-spr-2-b", level: "bac", docSemester: "spring", season: "spring", rowNumber: 2,
+          title: "Теоретическое обучение",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "theory_nir", weeksLabel: "7", startDate: "2027-01-25", endDate: "2027-03-13",
+          rawPeriodText: "25.01.2027–13.03.2027", typoNote: null, matrixKey: "theory_spr"
+        },
+        {
+          id: "bac-spr-3-a", level: "bac", docSemester: "spring", season: "spring", rowNumber: 3,
+          title: "Рубежный контроль 1",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2027-03-01", endDate: "2027-03-06",
+          rawPeriodText: "01.03.2027-06.03.2027", typoNote: null, matrixKey: "rk1_spr"
+        },
+        {
+          id: "bac-spr-3-b", level: "bac", docSemester: "spring", season: "spring", rowNumber: 3,
+          title: "Рубежный контроль 1",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "rk", weeksLabel: "1", startDate: "2027-02-15", endDate: "2027-02-20",
+          rawPeriodText: "15.02.2027–20.02.2027", typoNote: null, matrixKey: "rk1_spr"
+        },
+        {
+          id: "bac-spr-4-a", level: "bac", docSemester: "spring", season: "spring", rowNumber: 4,
+          title: "Рубежный контроль 2",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2027-04-26", endDate: "2027-05-01",
+          rawPeriodText: "26.04.2027-01.05.2027", typoNote: null, matrixKey: "rk2_spr"
+        },
+        {
+          id: "bac-spr-4-b", level: "bac", docSemester: "spring", season: "spring", rowNumber: 4,
+          title: "Рубежный контроль 2",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "rk", weeksLabel: "1", startDate: "2027-03-09", endDate: "2027-03-13",
+          rawPeriodText: "09.03.2027–13.03.2027", typoNote: null, matrixKey: "rk2_spr"
+        },
+        {
+          id: "bac-spr-5-a", level: "bac", docSemester: "spring", season: "spring", rowNumber: 5,
+          title: "Промежуточная аттестация, в т.ч. выставление оценок за профессиональную практику",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "session", weeksLabel: "2", startDate: "2027-05-11", endDate: "2027-05-21",
+          rawPeriodText: "11.05.2027-21.05.2027", typoNote: null, matrixKey: "session_spr"
+        },
+        {
+          id: "bac-spr-5-b", level: "bac", docSemester: "spring", season: "spring", rowNumber: 5,
+          title: "Промежуточная аттестация, в т.ч. выставление оценок за профессиональную практику",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "session", weeksLabel: "1", startDate: "2027-03-16", endDate: "2027-03-20",
+          rawPeriodText: "16.03.2027–20.03.2027", typoNote: null, matrixKey: "session_spr"
+        },
+        {
+          id: "bac-spr-6-a", level: "bac", docSemester: "spring", season: "spring", rowNumber: 6,
+          title: "Период пересдачи FX весеннего семестра",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "fx", weeksLabel: "1", startDate: "2027-05-24", endDate: "2027-05-28",
+          rawPeriodText: "24.05.2027-28.05.2027", typoNote: null, matrixKey: "fx_spr"
+        },
+        {
+          id: "bac-spr-6-b", level: "bac", docSemester: "spring", season: "spring", rowNumber: 6,
+          title: "Период пересдачи FX весеннего семестра",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "fx", weeksLabel: "0,5", startDate: "2027-03-25", endDate: "2027-03-30",
+          rawPeriodText: "25.03.2027–30.03.2027", typoNote: null, matrixKey: "fx_spr"
+        },
+        {
+          id: "bac-spr-7-a", level: "bac", docSemester: "spring", season: "spring", rowNumber: 7,
+          title: "Профессиональная практика",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "practice", weeksLabel: "-", startDate: "2026-10-05", endDate: "2027-07-23",
+          rawPeriodText: "05.10.2026-23.07.2027", typoNote: null, isLongPractice: true, matrixKey: "practice_spr"
+        },
+        {
+          id: "bac-spr-7-b", level: "bac", docSemester: "spring", season: "spring", rowNumber: 7,
+          title: "Профессиональная практика",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "practice", weeksLabel: "8", startDate: "2027-03-31", endDate: "2027-05-22",
+          rawPeriodText: "31.03.2027–22.05.2027", typoNote: null, matrixKey: "practice_spr"
+        },
+        {
+          id: "bac-spr-8-b", level: "bac", docSemester: "spring", season: "spring", rowNumber: 8,
+          title: "Сдача отчета по Профессиональной практике и выставление оценок",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "practice", weeksLabel: "0,5", startDate: "2027-05-24", endDate: "2027-05-26",
+          rawPeriodText: "24.05.2027–26.05.2027", typoNote: null, matrixKey: "practice_report_spr"
+        },
+        {
+          id: "bac-spr-9-b", level: "bac", docSemester: "spring", season: "spring", rowNumber: 9,
+          title: "Итоговая аттестация (в соответствии с учебными планами ОП)",
+          cohortLabel: "Выпускной курс", streamCode: "B", cohortGroups: ["grad"],
+          category: "iga", weeksLabel: "3", startDate: "2027-05-27", endDate: "2027-06-14",
+          rawPeriodText: "27.05.2027–14.06.2027", typoNote: null, matrixKey: "iga_spr"
+        },
+        {
+          id: "bac-spr-10-a", level: "bac", docSemester: "spring", season: "spring", rowNumber: 10,
+          title: "Регистрация на дисциплины 2027-2028 учебного года, формирование ИУП",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "9", startDate: "2027-04-12", endDate: "2027-06-12",
+          rawPeriodText: "12.04.2027-12.06.2027", typoNote: null, matrixKey: "reg_next_year"
+        },
+        {
+          id: "bac-spr-11-a", level: "bac", docSemester: "spring", season: "summer", rowNumber: 11,
+          title: "Регистрация на учебные дисциплины летнего семестра",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2027-05-24", endDate: "2027-05-30",
+          rawPeriodText: "24.05.2027-30.05.2027", typoNote: null, matrixKey: "reg_summer"
+        },
+        {
+          id: "bac-spr-12-a", level: "bac", docSemester: "spring", season: "summer", rowNumber: 12,
+          title: "Летний семестр",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "theory_nir", weeksLabel: "7,5", startDate: "2027-06-03", endDate: "2027-07-23",
+          rawPeriodText: "03.06.2027-23.07.2027", typoNote: null, matrixKey: "summer_sem"
+        },
+        {
+          id: "bac-spr-13-a", level: "bac", docSemester: "spring", season: "summer", rowNumber: 13,
+          title: "Промежуточная аттестация летнего семестра, в т.ч. выставление оценок за проф. практику",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "session", weeksLabel: "1", startDate: "2027-07-26", endDate: "2027-07-30",
+          rawPeriodText: "26.07.2026-30.07.2027",
+          typoNote: "В оригинале (Бакалавриат, весенний блок п. 13) указан год начала «2026» («26.07.2026-30.07.2027») вместо 2027. На шкале отрисован логически верный интервал 26.07.2027–30.07.2027.",
+          matrixKey: "summer_session"
+        },
+        {
+          id: "bac-spr-14-a", level: "bac", docSemester: "spring", season: "summer", rowNumber: 14,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2027-08-23", endDate: "2027-08-27",
+          rawPeriodText: "23.08.2027-27.08.2027", typoNote: null, matrixKey: "aug_adddrop"
+        },
+        {
+          id: "bac-spr-15-a", level: "bac", docSemester: "spring", season: "summer", rowNumber: 15,
+          title: "Летние каникулы",
+          cohortLabel: "1, 2, 3 к. 4г., 1, 2 к. ТиПО, 1 к. ВО", streamCode: "A", cohortGroups: ["main"],
+          category: "holidays", weeksLabel: "4", startDate: "2027-08-02", endDate: "2027-08-31",
+          rawPeriodText: "02.08.2027-31.08.2027", typoNote: null, matrixKey: "summer_hol"
+        },
+
+        // ======================== МАГИСТРАТУРА (ПРОФИЛЬНОЕ, ОСЕНЬ) ========================
+        {
+          id: "mp-aut-1", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 1,
+          title: "Ориентационные мероприятия для первого курса. Регистрация на дисциплины. Формирование ИУП",
+          cohortLabel: "1 курс", cohortGroups: ["first_year", "main"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2026-08-24", endDate: "2026-08-28",
+          rawPeriodText: "24.08.2026-28.08.2026", typoNote: null, matrixKey: "orient"
+        },
+        {
+          id: "mp-aut-2", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 2,
+          title: "Теоретическое обучение, выполнение ЭИРМ",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2026-09-01", endDate: "2026-12-12",
+          rawPeriodText: "01.09.2026-12.12.2026", typoNote: null, matrixKey: "theory_aut"
+        },
+        {
+          id: "mp-aut-3", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 3,
+          title: "Производственная практика (выпускной курс)",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "practice", weeksLabel: "-", startDate: "2026-09-07", endDate: "2026-12-12",
+          rawPeriodText: "07.09.2026-12.12.2026", typoNote: null, matrixKey: "practice_aut"
+        },
+        {
+          id: "mp-aut-4", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 4,
+          title: "Рубежный контроль 1",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2026-10-12", endDate: "2026-10-17",
+          rawPeriodText: "12.10.2026-17.10.2026", typoNote: null, matrixKey: "rk1_aut"
+        },
+        {
+          id: "mp-aut-5", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 5,
+          title: "Рубежный контроль 2",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2026-12-07", endDate: "2026-12-12",
+          rawPeriodText: "07.12.2026-12.12.2026", typoNote: null, matrixKey: "rk2_aut"
+        },
+        {
+          id: "mp-aut-6", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 6,
+          title: "Промежуточная аттестация, отчет ЭИРМ",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "session", weeksLabel: "2", startDate: "2026-12-17", endDate: "2026-12-29",
+          rawPeriodText: "17.12.2026-29.12.2026", typoNote: null, matrixKey: "session_aut"
+        },
+        {
+          id: "mp-aut-7", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 7,
+          title: "Прохождение научной стажировки, отчет ЭИРМ (выпускной курс)",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "practice", weeksLabel: "2", startDate: "2026-12-01", endDate: "2026-12-14",
+          rawPeriodText: "01.12.2026-14.12.2026", typoNote: null, matrixKey: "intern_aut"
+        },
+        {
+          id: "mp-aut-8", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 8,
+          title: "Академическая аттестация (выпускной курс)",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "session", weeksLabel: "1", startDate: "2026-12-14", endDate: "2026-12-19",
+          rawPeriodText: "14.12.2026-19.12.2026", typoNote: null, matrixKey: "acad_aut"
+        },
+        {
+          id: "mp-aut-9", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 9,
+          title: "Сдача отчета по производственной практике",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "practice", weeksLabel: "0,5", startDate: "2026-12-17", endDate: "2026-12-21",
+          rawPeriodText: "17.12.2026-21.12.2026", typoNote: null, matrixKey: "practice_report_aut"
+        },
+        {
+          id: "mp-aut-10", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 10,
+          title: "Период пересдачи FX осеннего семестра",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "fx", weeksLabel: "1", startDate: "2027-01-05", endDate: "2027-01-11",
+          rawPeriodText: "05.01.2027-11.01.2027", typoNote: null, matrixKey: "fx_aut"
+        },
+        {
+          id: "mp-aut-11", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 11,
+          title: "Итоговая аттестация (выпускной курс)",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "iga", weeksLabel: "3", startDate: "2027-01-05", endDate: "2027-01-23",
+          rawPeriodText: "05.01.2027-23.01.2027", typoNote: null, matrixKey: "iga_aut"
+        },
+        {
+          id: "mp-aut-12", level: "mag_prof", docSemester: "autumn", season: "autumn", rowNumber: 12,
+          title: "Зимние каникулы",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "holidays", weeksLabel: "3", startDate: "2026-12-30", endDate: "2027-01-17",
+          rawPeriodText: "30.12.2026-17.01.2027", typoNote: null, matrixKey: "winter_hol"
+        },
+
+        // ======================== МАГИСТРАТУРА (ПРОФИЛЬНОЕ, ВЕСНА И ЛЕТО) ========================
+        {
+          id: "mp-spr-1", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 1,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "1,5", startDate: "2027-01-05", endDate: "2027-01-14",
+          rawPeriodText: "05.01.2027-14.01.2027", typoNote: null, matrixKey: "adddrop_spr"
+        },
+        {
+          id: "mp-spr-2", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 2,
+          title: "Теоретическое обучение, выполнение ЭИРМ",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2027-01-18", endDate: "2027-04-30",
+          rawPeriodText: "18.01.2027-30.04.2027", typoNote: null, matrixKey: "theory_spr"
+        },
+        {
+          id: "mp-spr-3", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 3,
+          title: "Производственная практика",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "practice", weeksLabel: "-", startDate: "2027-01-17", endDate: "2027-05-01",
+          rawPeriodText: "17.01.2027-01.05.2027", typoNote: null, matrixKey: "practice_spr"
+        },
+        {
+          id: "mp-spr-4", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 4,
+          title: "Рубежный контроль 1",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2027-03-01", endDate: "2027-03-06",
+          rawPeriodText: "01.03.2027-06.03.2027", typoNote: null, matrixKey: "rk1_spr"
+        },
+        {
+          id: "mp-spr-5", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 5,
+          title: "Рубежный контроль 2",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2027-04-26", endDate: "2027-05-01",
+          rawPeriodText: "26.04.2027-01.05.2027", typoNote: null, matrixKey: "rk2_spr"
+        },
+        {
+          id: "mp-spr-6", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 6,
+          title: "Прохождение научной стажировки, отчет ЭИРМ (выпускной курс зимний 2026)",
+          cohortLabel: "Выпускной курс (зимний набор)", cohortGroups: ["grad_winter"],
+          category: "practice", weeksLabel: "2", startDate: "2027-04-19", endDate: "2027-05-01",
+          rawPeriodText: "19.04.2027-01.05.2027", typoNote: null, matrixKey: "intern_spr"
+        },
+        {
+          id: "mp-spr-7", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 7,
+          title: "Промежуточная аттестация, отчет ЭИРМ, сдача отчета по производственной практике",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "session", weeksLabel: "2", startDate: "2027-05-11", endDate: "2027-05-21",
+          rawPeriodText: "11.05.2027-21.05.2027", typoNote: null, matrixKey: "session_spr"
+        },
+        {
+          id: "mp-spr-8", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 8,
+          title: "Период пересдачи FX весеннего семестра",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "fx", weeksLabel: "0,5", startDate: "2027-05-24", endDate: "2027-05-28",
+          rawPeriodText: "24.05.2027-28.05.2027", typoNote: null, matrixKey: "fx_spr"
+        },
+        {
+          id: "mp-spr-9", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 9,
+          title: "Академическая аттестация (выпускной курс зимний 2025)",
+          cohortLabel: "Выпускной курс (зимний набор)", cohortGroups: ["grad_winter"],
+          category: "session", weeksLabel: "1", startDate: "2027-05-17", endDate: "2027-05-22",
+          rawPeriodText: "17.05.2027-22.05.2027",
+          cohortNote: "В оригинале скана указано «зимний 2025» — вероятная опечатка шаблона вместо «зимний 2026» (см. п. 6 этого же семестра).",
+          typoNote: null, matrixKey: "acad_spr"
+        },
+        {
+          id: "mp-spr-10", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 10,
+          title: "Академическая аттестация",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "session", weeksLabel: "1", startDate: "2027-05-24", endDate: "2027-05-29",
+          rawPeriodText: "24.05.2027-29.05.2027", typoNote: null, matrixKey: "acad_spr"
+        },
+        {
+          id: "mp-spr-11", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 11,
+          title: "Итоговая аттестация (выпускной курс зимний 2025)",
+          cohortLabel: "Выпускной курс (зимний набор)", cohortGroups: ["grad_winter"],
+          category: "iga", weeksLabel: "3", startDate: "2027-05-24", endDate: "2027-06-12",
+          rawPeriodText: "24.05.2027-12.06.2027",
+          cohortNote: "В оригинале скана указано «зимний 2025» — вероятная опечатка шаблона вместо «зимний 2026» (см. п. 6 этого же семестра).",
+          typoNote: null, matrixKey: "iga_spr"
+        },
+        {
+          id: "mp-spr-12", level: "mag_prof", docSemester: "spring", season: "summer", rowNumber: 12,
+          title: "Регистрация на учебные дисциплины летнего семестра",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2027-05-24", endDate: "2027-05-28",
+          rawPeriodText: "24.05.2027-28.05.2027", typoNote: null, matrixKey: "reg_summer"
+        },
+        {
+          id: "mp-spr-13", level: "mag_prof", docSemester: "spring", season: "spring", rowNumber: 13,
+          title: "Регистрация на дисциплины 2027-2028 учебного года, формирование ИУП",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "2", startDate: "2027-06-01", endDate: "2027-06-12",
+          rawPeriodText: "01.06.2027-12.06.2027", typoNote: null, matrixKey: "reg_next_year"
+        },
+        {
+          id: "mp-spr-14", level: "mag_prof", docSemester: "spring", season: "summer", rowNumber: 14,
+          title: "Летний семестр",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "theory_nir", weeksLabel: "7", startDate: "2027-06-07", endDate: "2027-07-23",
+          rawPeriodText: "07.06.2027-23.07.2027", typoNote: null, matrixKey: "summer_sem"
+        },
+        {
+          id: "mp-spr-15", level: "mag_prof", docSemester: "spring", season: "summer", rowNumber: 15,
+          title: "Промежуточная аттестация летнего семестра",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "session", weeksLabel: "1", startDate: "2027-07-26", endDate: "2027-07-30",
+          rawPeriodText: "26.07.2027-30.06.2027",
+          typoNote: "В оригинале (Магистратура Профильное направление, весенний блок п. 15) указан месяц окончания «06» («26.07.2027-30.06.2027») вместо «07». На шкале показан верный период 26.07.2027–30.07.2027.",
+          matrixKey: "summer_session"
+        },
+        {
+          id: "mp-spr-16", level: "mag_prof", docSemester: "spring", season: "summer", rowNumber: 16,
+          title: "Летние каникулы",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "holidays", weeksLabel: "4", startDate: "2027-08-02", endDate: "2027-08-31",
+          rawPeriodText: "02.08.2027-31.08.2027", typoNote: null, matrixKey: "summer_hol"
+        },
+
+        // ======================== МАГИСТРАТУРА (НПН, ОСЕНЬ) ========================
+        {
+          id: "mn-aut-1", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 1,
+          title: "Ориентационные мероприятия для первого курса. Регистрация на дисциплины. Формирование ИУП",
+          cohortLabel: "1 курс", cohortGroups: ["first_year", "main"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2026-08-24", endDate: "2026-08-28",
+          rawPeriodText: "24.08.2026-28.08.2026", typoNote: null, matrixKey: "orient"
+        },
+        {
+          id: "mn-aut-2", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 2,
+          title: "Теоретическое обучение, выполнение НИРМ",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2026-09-01", endDate: "2026-12-12",
+          rawPeriodText: "01.09.2026-12.12.2026", typoNote: null, matrixKey: "theory_aut"
+        },
+        {
+          id: "mn-aut-3", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 3,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "2", startDate: "2026-09-01", endDate: "2026-09-11",
+          rawPeriodText: "01.09.2026-11.09.2026", typoNote: null, matrixKey: "adddrop_aut"
+        },
+        {
+          id: "mn-aut-4", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 4,
+          title: "Педагогическая практика* для зимнего набора (ЗН) 7М 2026г.",
+          cohortLabel: "Зимний набор 7М 2026 г.", cohortGroups: ["zn_7m_2026"],
+          category: "practice", weeksLabel: "3", startDate: "2026-10-19", endDate: "2026-11-06",
+          rawPeriodText: "19.10.2026-06.11.2026", typoNote: null, matrixKey: "practice_aut"
+        },
+        {
+          id: "mn-aut-5", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 5,
+          title: "Сдача отчетов по педагогической практике",
+          cohortLabel: "Зимний набор 7М 2026 г.", cohortGroups: ["zn_7m_2026"],
+          category: "practice", weeksLabel: "0,5", startDate: "2026-11-09", endDate: "2026-11-11",
+          rawPeriodText: "09.11.2026-11.11.2026", typoNote: null, matrixKey: "practice_report_aut"
+        },
+        {
+          id: "mn-aut-6", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 6,
+          title: "Рубежный контроль 1",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2026-10-12", endDate: "2026-10-17",
+          rawPeriodText: "12.10.2026-17.10.2026", typoNote: null, matrixKey: "rk1_aut"
+        },
+        {
+          id: "mn-aut-7", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 7,
+          title: "Рубежный контроль 2",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2026-12-07", endDate: "2026-12-12",
+          rawPeriodText: "07.12.2026-12.12.2026", typoNote: null, matrixKey: "rk2_aut"
+        },
+        {
+          id: "mn-aut-8", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 8,
+          title: "Исследовательская практика (выпускной курс зим.набора 2025г.)",
+          cohortLabel: "Выпускной курс (ЗН 2025 г.)", cohortGroups: ["grad_winter"],
+          category: "practice", weeksLabel: "10", startDate: "2026-09-14", endDate: "2026-11-21",
+          rawPeriodText: "14.09.2026-21.11.2026", typoNote: null, matrixKey: "practice_aut"
+        },
+        {
+          id: "mn-aut-9", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 9,
+          title: "Сдача отчетов по исследовательской практике (вып.курс ЗН 2025г.)",
+          cohortLabel: "Выпускной курс (ЗН 2025 г.)", cohortGroups: ["grad_winter"],
+          category: "practice", weeksLabel: "0,5", startDate: "2026-11-23", endDate: "2026-11-25",
+          rawPeriodText: "23.11.2026-25.11.2026", typoNote: null, matrixKey: "practice_report_aut"
+        },
+        {
+          id: "mn-aut-10", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 10,
+          title: "Прохождение научной стажировки, отчет НИР (вып.курс ЗН 2025г.)",
+          cohortLabel: "Выпускной курс (ЗН 2025 г.)", cohortGroups: ["grad_winter"],
+          category: "practice", weeksLabel: "2", startDate: "2026-12-01", endDate: "2026-12-14",
+          rawPeriodText: "01.12.2026-14.12.2026", typoNote: null, matrixKey: "intern_aut"
+        },
+        {
+          id: "mn-aut-11", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 11,
+          title: "Промежуточная аттестация, отчет НИРМ",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "session", weeksLabel: "2", startDate: "2026-12-17", endDate: "2026-12-29",
+          rawPeriodText: "17.12.2026-29.12.2026", typoNote: null, matrixKey: "session_aut"
+        },
+        {
+          id: "mn-aut-12", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 12,
+          title: "Период пересдачи FX осеннего семестра",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "fx", weeksLabel: "1", startDate: "2027-01-05", endDate: "2027-01-11",
+          rawPeriodText: "05.01.2027-11.01.2027", typoNote: null, matrixKey: "fx_aut"
+        },
+        {
+          id: "mn-aut-13", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 13,
+          title: "Академическая аттестация (для зимнего набора 2026 г.)",
+          cohortLabel: "Зимний набор 7М 2026 г.", cohortGroups: ["zn_7m_2026"],
+          category: "session", weeksLabel: "1", startDate: "2026-12-14", endDate: "2026-12-19",
+          rawPeriodText: "14.12.2026-19.12.2026", typoNote: null, matrixKey: "acad_aut"
+        },
+        {
+          id: "mn-aut-14", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 14,
+          title: "Академическая аттестация выпускного курса (для зим.набора 2025г.)",
+          cohortLabel: "Выпускной курс (ЗН 2025 г.)", cohortGroups: ["grad_winter"],
+          category: "session", weeksLabel: "1", startDate: "2026-12-28", endDate: "2027-01-02",
+          rawPeriodText: "28.12.2026-02.01.2027", typoNote: null, matrixKey: "acad_aut"
+        },
+        {
+          id: "mn-aut-15", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 15,
+          title: "Итоговая аттестация выпускного курса (для зим.набора 2025г.)",
+          cohortLabel: "Выпускной курс (ЗН 2025 г.)", cohortGroups: ["grad_winter"],
+          category: "iga", weeksLabel: "3", startDate: "2027-01-05", endDate: "2027-01-23",
+          rawPeriodText: "05.01.2027-23.01.2027", typoNote: null, matrixKey: "iga_aut"
+        },
+        {
+          id: "mn-aut-16", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 16,
+          title: "Регистрация на дисциплины весеннего семестра, формирование ИУП",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2026-12-21", endDate: "2026-12-26",
+          rawPeriodText: "21.12.2026-26.12.2026", typoNote: null, matrixKey: "reg_spr"
+        },
+        {
+          id: "mn-aut-17", level: "mag_npn", docSemester: "autumn", season: "autumn", rowNumber: 17,
+          title: "Зимние каникулы",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "holidays", weeksLabel: "3", startDate: "2026-12-30", endDate: "2027-01-17",
+          rawPeriodText: "30.12.2026-17.01.2027", typoNote: null, matrixKey: "winter_hol"
+        },
+
+        // ======================== МАГИСТРАТУРА (НПН, ВЕСНА И ЛЕТО) ========================
+        {
+          id: "mn-spr-1", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 1,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "1,5", startDate: "2027-01-05", endDate: "2027-01-14",
+          rawPeriodText: "05.01.2027-14.01.2027", typoNote: null, matrixKey: "adddrop_spr"
+        },
+        {
+          id: "mn-spr-2", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 2,
+          title: "Теоретическое обучение, выполнение НИРМ",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2027-01-18", endDate: "2027-04-30",
+          rawPeriodText: "18.01.2027-30.04.2027", typoNote: null, matrixKey: "theory_spr"
+        },
+        {
+          id: "mn-spr-3", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 3,
+          title: "Педагогическая практика",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "practice", weeksLabel: "3", startDate: "2027-01-18", endDate: "2027-02-06",
+          rawPeriodText: "18.01.2027-06.02.2027", typoNote: null, matrixKey: "practice_spr"
+        },
+        {
+          id: "mn-spr-4", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 4,
+          title: "Сдача отчетов по педагогической практике",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "practice", weeksLabel: "0,5", startDate: "2027-02-08", endDate: "2027-02-10",
+          rawPeriodText: "08.02.2027-10.02.2027", typoNote: null, matrixKey: "practice_report_spr"
+        },
+        {
+          id: "mn-spr-5", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 5,
+          title: "Рубежный контроль 1",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2027-03-01", endDate: "2027-03-06",
+          rawPeriodText: "01.03.2027-06.03.2027", typoNote: null, matrixKey: "rk1_spr"
+        },
+        {
+          id: "mn-spr-6", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 6,
+          title: "Исследовательская практика (выпускной курс)",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "practice", weeksLabel: "10", startDate: "2027-02-01", endDate: "2027-04-10",
+          rawPeriodText: "01.02.2027-10.04.2027", typoNote: null, matrixKey: "practice_spr"
+        },
+        {
+          id: "mn-spr-7", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 7,
+          title: "Сдача отчетов по исследовательской практике (выпускной курс)",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "practice", weeksLabel: "0,5", startDate: "2027-04-12", endDate: "2027-04-14",
+          rawPeriodText: "12.04.2027-14.04.2027", typoNote: null, matrixKey: "practice_report_spr"
+        },
+        {
+          id: "mn-spr-8", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 8,
+          title: "Рубежный контроль 2",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "rk", weeksLabel: "1", startDate: "2027-04-26", endDate: "2027-05-01",
+          rawPeriodText: "26.04.2027-01.05.2027", typoNote: null, matrixKey: "rk2_spr"
+        },
+        {
+          id: "mn-spr-9", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 9,
+          title: "Прохождение научной стажировки, отчет НИР (выпускной курс)",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "practice", weeksLabel: "2", startDate: "2027-04-19", endDate: "2027-05-01",
+          rawPeriodText: "19.04.2027-01.05.2027", typoNote: null, matrixKey: "intern_spr"
+        },
+        {
+          id: "mn-spr-10", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 10,
+          title: "Промежуточная аттестация, отчет НИРМ",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "session", weeksLabel: "2,5", startDate: "2027-05-11", endDate: "2027-05-22",
+          rawPeriodText: "11.05.2027-22.05.2027", typoNote: null, matrixKey: "session_spr"
+        },
+        {
+          id: "mn-spr-11", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 11,
+          title: "Период пересдачи FX весеннего семестра",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "fx", weeksLabel: "1", startDate: "2027-05-24", endDate: "2027-05-29",
+          rawPeriodText: "24.05.2027-29.05.2027", typoNote: null, matrixKey: "fx_spr"
+        },
+        {
+          id: "mn-spr-12", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 12,
+          title: "Академическая аттестация",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "session", weeksLabel: "1", startDate: "2027-05-24", endDate: "2027-05-29",
+          rawPeriodText: "24.05.2027-29.05.2027", typoNote: null, matrixKey: "acad_spr"
+        },
+        {
+          id: "mn-spr-13", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 13,
+          title: "Академическая аттестация (выпускной курс)",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "session", weeksLabel: "1", startDate: "2027-05-17", endDate: "2027-05-22",
+          rawPeriodText: "17.05.2027-22.05.2027", typoNote: null, matrixKey: "acad_spr"
+        },
+        {
+          id: "mn-spr-14", level: "mag_npn", docSemester: "spring", season: "summer", rowNumber: 14,
+          title: "Регистрация на учебные дисциплины летнего семестра",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2027-05-24", endDate: "2027-05-28",
+          rawPeriodText: "24.05.2027-28.05.2027", typoNote: null, matrixKey: "reg_summer"
+        },
+        {
+          id: "mn-spr-15", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 15,
+          title: "Итоговая аттестация (выпускной курс)",
+          cohortLabel: "Выпускной курс", cohortGroups: ["grad"],
+          category: "iga", weeksLabel: "3", startDate: "2027-05-24", endDate: "2027-06-12",
+          rawPeriodText: "24.05.2027-12.06.2027", typoNote: null, matrixKey: "iga_spr"
+        },
+        {
+          id: "mn-spr-16", level: "mag_npn", docSemester: "spring", season: "spring", rowNumber: 16,
+          title: "Регистрация на дисциплины 2027-2028 учебного года, формирование ИУП",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "2", startDate: "2027-06-01", endDate: "2027-06-12",
+          rawPeriodText: "01.06.2027-12.06.2027", typoNote: null, matrixKey: "reg_next_year"
+        },
+        {
+          id: "mn-spr-17", level: "mag_npn", docSemester: "spring", season: "summer", rowNumber: 17,
+          title: "Летний семестр",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "theory_nir", weeksLabel: "7", startDate: "2027-06-07", endDate: "2027-07-23",
+          rawPeriodText: "07.06.2027-23.07.2027", typoNote: null, matrixKey: "summer_sem"
+        },
+        {
+          id: "mn-spr-18", level: "mag_npn", docSemester: "spring", season: "summer", rowNumber: 18,
+          title: "Промежуточная аттестация летнего семестра",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "session", weeksLabel: "1", startDate: "2027-07-26", endDate: "2027-07-30",
+          rawPeriodText: "26.07.2027-30.07.2027", typoNote: null, matrixKey: "summer_session"
+        },
+        {
+          id: "mn-spr-19", level: "mag_npn", docSemester: "spring", season: "summer", rowNumber: 19,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2027-08-23", endDate: "2027-08-27",
+          rawPeriodText: "23.08.2027-27.08.2027", typoNote: null, matrixKey: "aug_adddrop"
+        },
+        {
+          id: "mn-spr-20", level: "mag_npn", docSemester: "spring", season: "summer", rowNumber: 20,
+          title: "Летние каникулы",
+          cohortLabel: "Основной поток", cohortGroups: ["main"],
+          category: "holidays", weeksLabel: "4", startDate: "2027-08-02", endDate: "2027-08-31",
+          rawPeriodText: "02.08.2027-31.08.2027", typoNote: null, matrixKey: "summer_hol"
+        },
+
+        // ======================== ДОКТОРАНТУРА (ОСЕНЬ) ========================
+        {
+          id: "phd-aut-1", level: "phd", docSemester: "autumn", season: "autumn", rowNumber: 1,
+          title: "Ориентационные мероприятия для докторантов 1 курса. Регистрация на дисциплины. Формирование ИУП",
+          cohortLabel: "1 г.о.", cohortGroups: ["first_year", "main"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2026-08-24", endDate: "2026-08-28",
+          rawPeriodText: "24.08.2026-28.08.2026", typoNote: null, matrixKey: "orient"
+        },
+        {
+          id: "phd-aut-2", level: "phd", docSemester: "autumn", season: "autumn", rowNumber: 2,
+          title: "Теоретическое обучение, выполнение НИРД для 1 г.о.",
+          cohortLabel: "1 г.о.", cohortGroups: ["first_year", "main"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2026-09-01", endDate: "2026-12-12",
+          rawPeriodText: "01.09.2026-12.12.2026", typoNote: null, matrixKey: "theory_aut"
+        },
+        {
+          id: "phd-aut-3", level: "phd", docSemester: "autumn", season: "autumn", rowNumber: 3,
+          title: "Период перерегистрации (add/drop week). Корректировка ИУПов обучающихся",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2026-09-02", endDate: "2026-09-11",
+          rawPeriodText: "02.09.2026-11.09.2026", typoNote: null, matrixKey: "adddrop_aut"
+        },
+        {
+          id: "phd-aut-4", level: "phd", docSemester: "autumn", season: "autumn", rowNumber: 4,
+          title: "НИРД, включая прохождение стажировки и выполнение докторской диссертации (2, 3 г.о.)",
+          cohortLabel: "2, 3 г.о.", cohortGroups: ["senior_phd", "second_year"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2026-09-01", endDate: "2026-12-13",
+          milestoneStart: "2026-12-07", milestoneEnd: "2026-12-13", isSemesterSpan: true,
+          rawPeriodText: "В течении семестра. Результаты: 07.12-13.12.2026", typoNote: null, matrixKey: "theory_aut"
+        },
+        {
+          id: "phd-aut-5", level: "phd", docSemester: "autumn", season: "autumn", rowNumber: 5,
+          title: "Рубежный контроль 1 (8-ая неделя семестра)",
+          cohortLabel: "1 г.о. / Все курсы", cohortGroups: ["main", "first_year"],
+          category: "rk", weeksLabel: "1", startDate: "2026-10-12", endDate: "2026-10-17",
+          rawPeriodText: "12.10.2026-17.10.2026", typoNote: null, matrixKey: "rk1_aut"
+        },
+        {
+          id: "phd-aut-6", level: "phd", docSemester: "autumn", season: "autumn", rowNumber: 6,
+          title: "Рубежный контроль 2 (15-ая неделя семестра)",
+          cohortLabel: "1 г.о. / Все курсы", cohortGroups: ["main", "first_year"],
+          category: "rk", weeksLabel: "1", startDate: "2026-12-07", endDate: "2026-12-12",
+          rawPeriodText: "07.12.2026-12.12.2026", typoNote: null, matrixKey: "rk2_aut"
+        },
+        {
+          id: "phd-aut-7", level: "phd", docSemester: "autumn", season: "autumn", rowNumber: 7,
+          title: "Промежуточная аттестация, отчет НИРД",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "session", weeksLabel: "2", startDate: "2026-12-17", endDate: "2026-12-29",
+          rawPeriodText: "17.12.2026-29.12.2026", typoNote: null, matrixKey: "session_aut"
+        },
+        {
+          id: "phd-aut-8", level: "phd", docSemester: "autumn", season: "autumn", rowNumber: 8,
+          title: "Период пересдачи FX осеннего семестра",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "fx", weeksLabel: "1", startDate: "2027-01-05", endDate: "2027-01-11",
+          rawPeriodText: "05.01.2027-11.01.2027", typoNote: null, matrixKey: "fx_aut"
+        },
+        {
+          id: "phd-aut-9", level: "phd", docSemester: "autumn", season: "autumn", rowNumber: 9,
+          title: "Зимние каникулы",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "holidays", weeksLabel: "3", startDate: "2026-12-30", endDate: "2027-01-17",
+          rawPeriodText: "30.12.2026-17.01.2027", typoNote: null, matrixKey: "winter_hol"
+        },
+
+        // ======================== ДОКТОРАНТУРА (ВЕСНА И ЛЕТО) ========================
+        {
+          id: "phd-spr-1", level: "phd", docSemester: "spring", season: "spring", rowNumber: 1,
+          title: "Выполнение НИРД для 1 г.о.",
+          cohortLabel: "1 г.о.", cohortGroups: ["first_year", "main"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2027-01-18", endDate: "2027-04-30",
+          rawPeriodText: "18.01.2027-30.04.2027", typoNote: null, matrixKey: "theory_spr"
+        },
+        {
+          id: "phd-spr-2", level: "phd", docSemester: "spring", season: "spring", rowNumber: 2,
+          title: "НИРД, включая прохождение стажировки и выполнение докторской диссертации (2, 3 г.о.)",
+          cohortLabel: "2, 3 г.о.", cohortGroups: ["senior_phd", "second_year"],
+          category: "theory_nir", weeksLabel: "15", startDate: "2027-01-18", endDate: "2027-05-01",
+          milestoneStart: "2027-04-26", milestoneEnd: "2027-05-01", isSemesterSpan: true,
+          rawPeriodText: "В течении семестра. Результаты: 26.04-01.05.2027", typoNote: null, matrixKey: "theory_spr"
+        },
+        {
+          id: "phd-spr-3", level: "phd", docSemester: "spring", season: "spring", rowNumber: 3,
+          title: "Период перерегистрации (add/drop week). Корректировка ИУПов обучающихся",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "orient_reg", weeksLabel: "1,5", startDate: "2027-01-05", endDate: "2027-01-14",
+          rawPeriodText: "05.01.2027-14.01.2027", typoNote: null, matrixKey: "adddrop_spr"
+        },
+        {
+          id: "phd-spr-4", level: "phd", docSemester: "spring", season: "spring", rowNumber: 4,
+          title: "Педагогическая практика 1 г.о.",
+          cohortLabel: "1 г.о.", cohortGroups: ["first_year"],
+          category: "practice", weeksLabel: "10", startDate: "2027-02-08", endDate: "2027-04-17",
+          rawPeriodText: "08.02.2027-17.04.2027", typoNote: null, matrixKey: "practice_spr"
+        },
+        {
+          id: "phd-spr-5", level: "phd", docSemester: "spring", season: "spring", rowNumber: 5,
+          title: "Сдача отчетов по педагогической практике",
+          cohortLabel: "1 г.о.", cohortGroups: ["first_year"],
+          category: "practice", weeksLabel: "0,5", startDate: "2027-04-19", endDate: "2027-04-21",
+          rawPeriodText: "19.04.2027-21.04.2027", typoNote: null, matrixKey: "practice_report_spr"
+        },
+        {
+          id: "phd-spr-6", level: "phd", docSemester: "spring", season: "spring", rowNumber: 6,
+          title: "Промежуточная аттестация, отчет НИРД",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "session", weeksLabel: "2,5", startDate: "2027-05-06", endDate: "2027-05-20",
+          rawPeriodText: "06.05.2027-20.05.2027", typoNote: null, matrixKey: "session_spr"
+        },
+        {
+          id: "phd-spr-7", level: "phd", docSemester: "spring", season: "spring", rowNumber: 7,
+          title: "Исследовательская практика 2 г.о.",
+          cohortLabel: "2 г.о.", cohortGroups: ["second_year", "senior_phd"],
+          category: "practice", weeksLabel: "10", startDate: "2027-02-15", endDate: "2027-04-24",
+          rawPeriodText: "15.02.2027-24.04.2027", typoNote: null, matrixKey: "practice_spr"
+        },
+        {
+          id: "phd-spr-8", level: "phd", docSemester: "spring", season: "spring", rowNumber: 8,
+          title: "Сдача отчетов по исследовательской практике",
+          cohortLabel: "2 г.о.", cohortGroups: ["second_year", "senior_phd"],
+          category: "practice", weeksLabel: "0,5", startDate: "2027-04-26", endDate: "2027-04-28",
+          rawPeriodText: "26.04.2027-28.04.2027", typoNote: null, matrixKey: "practice_report_spr"
+        },
+        {
+          id: "phd-spr-9", level: "phd", docSemester: "spring", season: "spring", rowNumber: 9,
+          title: "Академическая аттестация",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "session", weeksLabel: "1", startDate: "2027-05-24", endDate: "2027-05-29",
+          rawPeriodText: "24.05.2027-29.05.2027", typoNote: null, matrixKey: "acad_spr"
+        },
+        {
+          id: "phd-spr-10", level: "phd", docSemester: "spring", season: "spring", rowNumber: 10,
+          title: "Регистрация на дисциплины 2027-2028 учебного года, формирование ИУП",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "orient_reg", weeksLabel: "2", startDate: "2027-06-01", endDate: "2027-06-12",
+          rawPeriodText: "01.06.2027-12.06.2027", typoNote: null, matrixKey: "reg_next_year"
+        },
+        {
+          id: "phd-spr-11", level: "phd", docSemester: "spring", season: "summer", rowNumber: 11,
+          title: "Регистрация на учебные дисциплины летнего семестра",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2027-05-24", endDate: "2027-05-28",
+          rawPeriodText: "24.05.2027-28.05.2027", typoNote: null, matrixKey: "reg_summer"
+        },
+        {
+          id: "phd-spr-12", level: "phd", docSemester: "spring", season: "summer", rowNumber: 12,
+          title: "Летний семестр",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "theory_nir", weeksLabel: "7", startDate: "2027-06-07", endDate: "2027-07-23",
+          rawPeriodText: "07.06.2027-23.07.2027", typoNote: null, matrixKey: "summer_sem"
+        },
+        {
+          id: "phd-spr-13", level: "phd", docSemester: "spring", season: "summer", rowNumber: 13,
+          title: "Промежуточная аттестация летнего семестра",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "session", weeksLabel: "1", startDate: "2027-07-26", endDate: "2027-07-30",
+          rawPeriodText: "26.07.2027-30.07.2027", typoNote: null, matrixKey: "summer_session"
+        },
+        {
+          id: "phd-spr-14", level: "phd", docSemester: "spring", season: "summer", rowNumber: 14,
+          title: "Период перерегистрации. Корректировка ИУПов обучающихся",
+          cohortLabel: "Все курсы", cohortGroups: ["main", "first_year", "second_year", "senior_phd"],
+          category: "orient_reg", weeksLabel: "1", startDate: "2027-08-23", endDate: "2027-08-27",
+          rawPeriodText: "23.08.2027-27.08.20227",
+          typoNote: "В оригинале (Докторантура, весенний блок п. 14) указан год окончания «20227» («23.08.2027-27.08.20227») вместо 2027.",
+          matrixKey: "aug_adddrop"
+        },
+        {
+          id: "phd-spr-15", level: "phd", docSemester: "spring", season: "summer", rowNumber: 15,
+          title: "Летние каникулы (процедуры восстановления и перевода докторантов 1 и 2 курсов)",
+          cohortLabel: "1, 2 г.о.", cohortGroups: ["first_year", "second_year", "main"],
+          category: "holidays", weeksLabel: "4", startDate: "2027-08-02", endDate: "2027-08-31",
+          rawPeriodText: "02.08.2027-31.08.2027", typoNote: null, matrixKey: "summer_hol"
+        }
+      ];
+
+      // State
+      const todayIso = getLocalIsoToday();
+      const defaultFocusDate = (todayIso >= YEAR_START && todayIso <= YEAR_END) ? todayIso : "2026-12-03";
+
+      const state = {
+        level: "all",
+        cohort: "all",
+        semester: "all",
+        search: "",
+        activeCategories: new Set(Object.keys(CATEGORY_META)),
+        tab: "gantt",
+        focusDate: defaultFocusDate,
+        selectedCalendarDay: defaultFocusDate,
+        monthFocus: "all",
+        hideLongOnMonthGrid: false,
+        tableSubmode: "matrix",
+        collapsedLevels: new Set()
+      };
+
+      // Date helpers (UTC-safe YYYY-MM-DD math)
+      function parseIso(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return new Date(Date.UTC(y, m - 1, d));
+      }
+
+      function toIso(dateObj) {
+        const y = dateObj.getUTCFullYear();
+        const m = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getUTCDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDays(iso, days) {
+        const d = parseIso(iso);
+        d.setUTCDate(d.getUTCDate() + days);
+        return toIso(d);
+      }
+
+      function diffDaysInclusive(startIso, endIso) {
+        return Math.round((parseIso(endIso) - parseIso(startIso)) / 86400000) + 1;
+      }
+
+      function diffDays(fromIso, toIsoStr) {
+        return Math.round((parseIso(toIsoStr) - parseIso(fromIso)) / 86400000);
+      }
+
+      function fmtRu(iso) {
+        const [y, m, d] = iso.split("-");
+        return `${d}.${m}.${y}`;
+      }
+
+      function getLocalIsoToday() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Theme initialization
+      const savedTheme = localStorage.getItem("aogu_cal_theme") || "light";
+      applyTheme(savedTheme);
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("aogu_cal_theme", theme);
+        const icon = document.getElementById("themeIcon");
+        const label = document.getElementById("themeLabel");
+        if (theme === "dark") {
+          icon.textContent = "☀️";
+          label.textContent = "Светлая тема";
+        } else {
+          icon.textContent = "🌙";
+          label.textContent = "Тёмная тема";
+        }
+      }
+
+      document.getElementById("btnTheme").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      document.getElementById("btnPrint").addEventListener("click", () => {
+        window.print();
+      });
+
+      // Holiday lookup by date
+      function getHolidaysOnDate(iso) {
+        const matches = [];
+        for (const h of HOLIDAYS_DATA) {
+          if (iso >= h.date && iso <= h.endDate) {
+            matches.push({ ...h, kind: "holiday" });
+          } else if (h.transferDate === iso) {
+            matches.push({ ...h, kind: "transfer" });
+          }
+        }
+        return matches;
+      }
+
+      // Filter logic
+      function getFilteredItems() {
+        const q = state.search.trim().toLowerCase();
+        return CALENDAR_DATA.filter((item) => {
+          if (state.level !== "all" && item.level !== state.level) return false;
+          if (state.cohort !== "all" && !item.cohortGroups.includes(state.cohort)) return false;
+          if (state.semester !== "all") {
+            if (state.semester === "summer") {
+              if (item.season !== "summer") return false;
+            } else if (state.semester === "autumn") {
+              if (item.docSemester !== "autumn") return false;
+            } else if (state.semester === "spring") {
+              if (item.docSemester !== "spring") return false;
+            }
+          }
+          if (!state.activeCategories.has(item.category)) return false;
+          if (q) {
+            const hay = [
+              item.title,
+              item.cohortLabel,
+              LEVEL_META[item.level].name,
+              fmtRu(item.startDate),
+              fmtRu(item.endDate),
+              item.rawPeriodText,
+              item.typoNote || ""
+            ].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      // Populate dynamic Cohort select
+      function syncCohortSelect() {
+        const select = document.getElementById("filterCohort");
+        const opts = COHORT_OPTIONS_BY_LEVEL[state.level] || COHORT_OPTIONS_BY_LEVEL.all;
+        const prev = state.cohort;
+        select.innerHTML = opts.map(o => `<option value="${o.value}">${escapeHtml(o.label)}</option>`).join("");
+        const valid = opts.some(o => o.value === prev);
+        state.cohort = valid ? prev : "all";
+        select.value = state.cohort;
+      }
+
+      // Render Category Chips
+      function renderCategoryChips() {
+        const container = document.getElementById("catChips");
+        const allActive = state.activeCategories.size === Object.keys(CATEGORY_META).length;
+        let html = `<button type="button" class="cat-chip ${allActive ? "active" : ""}" data-cat="ALL"><span>Все типы</span></button>`;
+        for (const cat of Object.values(CATEGORY_META)) {
+          const isAct = state.activeCategories.has(cat.id);
+          html += `
+            <button type="button" class="cat-chip ${isAct ? "active" : ""}" data-cat="${cat.id}">
+              <span class="cat-dot" style="background:${cat.color};"></span>
+              <span>${escapeHtml(cat.label)}</span>
+            </button>
+          `;
+        }
+        container.innerHTML = html;
+        container.querySelectorAll(".cat-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = btn.getAttribute("data-cat");
+            const allKeys = Object.keys(CATEGORY_META);
+            if (c === "ALL") {
+              state.activeCategories = new Set(allKeys);
+            } else {
+              if (state.activeCategories.size === allKeys.length) {
+                state.activeCategories = new Set([c]);
+              } else if (state.activeCategories.has(c)) {
+                state.activeCategories.delete(c);
+                if (state.activeCategories.size === 0) state.activeCategories = new Set(allKeys);
+              } else {
+                state.activeCategories.add(c);
+              }
+            }
+            renderCategoryChips();
+            renderAll();
+          });
+        });
+      }
+
+      // Compute Academic Week label
+      function getAcademicWeekInfo(iso) {
+        if (iso >= "2026-09-01" && iso <= "2026-12-12") {
+          const w = Math.floor(diffDays("2026-09-01", iso) / 7) + 1;
+          return { title: `${w}-я учебная неделя`, note: "Осенний семестр (осн. поток, 15 нед.)" };
+        }
+        if (iso >= "2026-12-17" && iso <= "2026-12-29") {
+          return { title: "Зимняя сессия", note: "Промежуточная аттестация осени" };
+        }
+        if (iso >= "2026-12-30" && iso <= "2027-01-17") {
+          return { title: "Зимние каникулы", note: "И пересдача FX (05–11.01)" };
+        }
+        if (iso >= "2027-01-18" && iso <= "2027-04-30") {
+          const w = Math.floor(diffDays("2027-01-18", iso) / 7) + 1;
+          return { title: `${w}-я учебная неделя`, note: "Весенний семестр (осн. поток, 15 нед.)" };
+        }
+        if (iso >= "2027-05-11" && iso <= "2027-05-22") {
+          return { title: "Весенняя сессия", note: "Промежуточная аттестация весны" };
+        }
+        if (iso >= "2027-06-03" && iso <= "2027-07-23") {
+          const w = Math.floor(diffDays("2027-06-03", iso) / 7) + 1;
+          return { title: `${w}-я неделя лета`, note: "Летний семестр" };
+        }
+        if (iso >= "2027-08-02" && iso <= "2027-08-31") {
+          return { title: "Летние каникулы", note: "Августовская перерегистрация 23–27.08" };
+        }
+        return { title: "Межсеместровый период", note: `Дата: ${fmtRu(iso)}` };
+      }
+
+      // Render KPI strip
+      function renderKPIs(filtered) {
+        const ref = state.focusDate;
+        const activeToday = filtered.filter(i => ref >= i.startDate && ref <= i.endDate);
+        const weekInfo = getAcademicWeekInfo(ref);
+        const upcomingKey = filtered
+          .filter(i => i.startDate > ref && ["rk", "session", "fx", "iga", "orient_reg"].includes(i.category))
+          .sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
+        const typoCount = filtered.filter(i => i.typoNote).length;
+
+        document.getElementById("kpiGrid").innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">Опорная дата (${fmtRu(ref)})</div>
+            <div class="kpi-value">${escapeHtml(weekInfo.title)}</div>
+            <div class="kpi-note">${escapeHtml(weekInfo.note)}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Активных процессов</div>
+            <div class="kpi-value">${activeToday.length}</div>
+            <div class="kpi-note">Из ${filtered.length} по текущему фильтру</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ближайшее ключевое событие</div>
+            <div class="kpi-value">${upcomingKey ? fmtRu(upcomingKey.startDate) : "—"}</div>
+            <div class="kpi-note">${upcomingKey ? escapeHtml(LEVEL_META[upcomingKey.level].short + ": " + upcomingKey.title) : "Нет событий после даты"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Контроль оригиналов</div>
+            <div class="kpi-value">${typoCount} опечаток(и)</div>
+            <div class="kpi-note">Помечены ⚠️ с цитатой документа</div>
+          </div>
+        `;
+      }
+
+      // Render Gantt Tab
+      function renderGantt(items) {
+        const totalDays = diffDaysInclusive(YEAR_START, YEAR_END);
+        const pct = (iso) => {
+          const clamped = iso < YEAR_START ? YEAR_START : (iso > YEAR_END ? YEAR_END : iso);
+          return (diffDays(YEAR_START, clamped) / totalDays) * 100;
+        };
+        const spanPct = (sIso, eIso) => {
+          const cs = sIso < YEAR_START ? YEAR_START : sIso;
+          const ce = eIso > YEAR_END ? YEAR_END : eIso;
+          const w = (diffDaysInclusive(cs, ce) / totalDays) * 100;
+          return Math.max(w, 0.45);
+        };
+
+        const months = [
+          { label: "Авг", s: "2026-08-24", e: "2026-08-31" },
+          { label: "Сен 26", s: "2026-09-01", e: "2026-09-30" },
+          { label: "Окт 26", s: "2026-10-01", e: "2026-10-31" },
+          { label: "Ноя 26", s: "2026-11-01", e: "2026-11-30" },
+          { label: "Дек 26", s: "2026-12-01", e: "2026-12-31" },
+          { label: "Янв 27", s: "2027-01-01", e: "2027-01-31" },
+          { label: "Фев 27", s: "2027-02-01", e: "2027-02-28" },
+          { label: "Мар 27", s: "2027-03-01", e: "2027-03-31" },
+          { label: "Апр 27", s: "2027-04-01", e: "2027-04-30" },
+          { label: "Май 27", s: "2027-05-01", e: "2027-05-31" },
+          { label: "Июн 27", s: "2027-06-01", e: "2027-06-30" },
+          { label: "Июл 27", s: "2027-07-01", e: "2027-07-31" },
+          { label: "Авг 27", s: "2027-08-01", e: "2027-08-31" }
+        ];
+
+        const monthBandsHtml = months.map(m =>
+          `<div class="month-band" style="left:${pct(m.s)}%;width:${spanPct(m.s, m.e)}%;">${m.label}</div>`
+        ).join("");
+
+        const gridlinesHtml = months.map(m =>
+          `<div class="gantt-gridline" style="left:${pct(m.s)}%;"></div>`
+        ).join("");
+
+        const holidayPipsHtml = HOLIDAYS_DATA.map(h => {
+          const pips = [];
+          pips.push(`<div class="holiday-pip" style="left:${pct(h.date)}%;width:${spanPct(h.date, h.endDate)}%;" data-holiday="${h.id}"></div>`);
+          if (h.transferDate) {
+            pips.push(`<div class="holiday-pip" style="left:${pct(h.transferDate)}%;width:${spanPct(h.transferDate, h.transferDate)}%;background:var(--warn-border);" data-holiday="${h.id}"></div>`);
+          }
+          return pips.join("");
+        }).join("");
+
+        const focusLeft = pct(state.focusDate);
+        const todayLineHtml = `<div class="gantt-today-line" style="left:${focusLeft}%;"></div>`;
+
+        const levelsOrder = ["bac", "mag_prof", "mag_npn", "phd"];
+        let rowsHtml = "";
+
+        if (items.length === 0) {
+          rowsHtml = `<div class="empty-state">По выбранным фильтрам периодов не найдено. Попробуйте сбросить фильтры или изменить поисковый запрос.</div>`;
+        } else {
+          for (const lvl of levelsOrder) {
+            const groupItems = items.filter(i => i.level === lvl);
+            if (!groupItems.length) continue;
+            const collapsed = state.collapsedLevels.has(lvl);
+            rowsHtml += `
+              <div class="gantt-group-header" data-group="${lvl}">
+                <div class="gantt-group-title">
+                  <span>${collapsed ? "▶" : "▼"} ${escapeHtml(LEVEL_META[lvl].name)}</span>
+                  <span class="badge">${groupItems.length}</span>
+                </div>
+                <div class="gantt-group-meta">
+                  <span>Нажмите на строку группы, чтобы свернуть/развернуть • Клик по полосе открывает детали</span>
+                </div>
+              </div>
+            `;
+            if (!collapsed) {
+              for (const item of groupItems) {
+                const cat = CATEGORY_META[item.category];
+                const left = pct(item.startDate);
+                const width = spanPct(item.startDate, item.endDate);
+                const streamBadge = item.streamCode === "A"
+                  ? `<span class="badge badge-cohort-a">1–3 к. / ТиПО / 1 к. ВО</span>`
+                  : item.streamCode === "B"
+                    ? `<span class="badge badge-cohort-b">Выпускной курс</span>`
+                    : `<span class="badge">${escapeHtml(item.cohortLabel)}</span>`;
+                const typoBadge = item.typoNote ? `<span class="badge badge-typo" title="Есть опечатка в оригинале">⚠️ Опечатка</span>` : "";
+                const cohortNoteBadge = item.cohortNote ? `<span class="badge badge-typo" title="${escapeHtml(item.cohortNote)}">⚠️ Прим. набора</span>` : "";
+
+                let barHtml = "";
+                if (item.isSemesterSpan && item.milestoneStart) {
+                  const mLeft = pct(item.milestoneStart);
+                  const mWidth = spanPct(item.milestoneStart, item.milestoneEnd);
+                  barHtml = `
+                    <div class="gantt-bar semester-span" style="left:${left}%;width:${width}%;background-color:${cat.color};" data-item-id="${item.id}"></div>
+                    <div class="gantt-milestone" style="left:${mLeft}%;width:${Math.max(mWidth, 2.2)}%;background:${cat.color};" data-item-id="${item.id}">
+                      Рез. ${fmtRu(item.milestoneStart).slice(0,5)}–${fmtRu(item.milestoneEnd).slice(0,5)}
+                    </div>
+                  `;
+                } else {
+                  const shortDates = `${fmtRu(item.startDate).slice(0,5)}–${fmtRu(item.endDate).slice(0,5)}`;
+                  barHtml = `
+                    <div class="gantt-bar" style="left:${left}%;width:${width}%;background:${cat.color};" data-item-id="${item.id}">
+                      ${width > 6 ? shortDates + " (" + item.weeksLabel + " нед.)" : ""}
+                    </div>
+                  `;
+                }
+
+                rowsHtml += `
+                  <div class="gantt-row">
+                    <div class="gantt-row-label">
+                      <div class="gantt-row-title">
+                        <span style="color:var(--text-muted);font-weight:700;flex-shrink:0;">${item.docSemester === "autumn" ? "Ос." : "Вес."} №${item.rowNumber}</span>
+                        <span>${escapeHtml(item.title)}</span>
+                      </div>
+                      <div class="gantt-row-sub">
+                        ${streamBadge}
+                        <span class="badge">${escapeHtml(item.weeksLabel)} нед.</span>
+                        <span>${fmtRu(item.startDate)}–${fmtRu(item.endDate)}</span>
+                        ${typoBadge}${cohortNoteBadge}
+                      </div>
+                    </div>
+                    <div class="gantt-track">
+                      ${gridlinesHtml}
+                      ${todayLineHtml}
+                      ${barHtml}
+                    </div>
+                  </div>
+                `;
+              }
+            }
+          }
+        }
+
+        const panel = document.getElementById("mainPanel");
+        panel.innerHTML = `
+          <div class="gantt-toolbar">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span><strong>Шкала учебного года:</strong> 24.08.2026 – 31.08.2027</span>
+              <label style="display:inline-flex;align-items:center;gap:6px;">
+                Красная линия даты:
+                <input id="ganttFocusDate" class="input" style="width:auto;padding:4px 8px;" type="date" min="${YEAR_START}" max="${YEAR_END}" value="${state.focusDate}" />
+              </label>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="badge badge-holiday">Праздники РК (верхняя полоса)</span>
+              <button type="button" class="btn" style="padding:5px 10px;font-size:12px;" id="btnExpandAll">Развернуть все</button>
+              <button type="button" class="btn" style="padding:5px 10px;font-size:12px;" id="btnCollapseAll">Свернуть все</button>
+            </div>
+          </div>
+          <div class="gantt-scroll">
+            <div class="gantt-canvas">
+              <div class="gantt-header">
+                <div class="gantt-label-head">
+                  <span>Учебный процесс и поток</span>
+                  <span>Срок</span>
+                </div>
+                <div class="gantt-timeline-head">
+                  ${monthBandsHtml}
+                  <div class="holiday-track">${holidayPipsHtml}</div>
+                  <div class="gantt-today-line" style="left:${focusLeft}%;"></div>
+                  <div class="gantt-today-tag" style="left:${focusLeft}%;">${fmtRu(state.focusDate)}</div>
+                </div>
+              </div>
+              ${rowsHtml}
+            </div>
+          </div>
+        `;
+
+        // Bind Gantt events
+        document.getElementById("ganttFocusDate").addEventListener("change", (e) => {
+          if (e.target.value) {
+            state.focusDate = e.target.value;
+            renderAll();
+          }
+        });
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+          state.collapsedLevels.clear();
+          renderGantt(items);
+        });
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+          state.collapsedLevels = new Set(["bac", "mag_prof", "mag_npn", "phd"]);
+          renderGantt(items);
+        });
+        panel.querySelectorAll(".gantt-group-header").forEach(el => {
+          el.addEventListener("click", () => {
+            const g = el.getAttribute("data-group");
+            if (state.collapsedLevels.has(g)) state.collapsedLevels.delete(g);
+            else state.collapsedLevels.add(g);
+            renderGantt(items);
+          });
+        });
+        bindItemInteractions(panel);
+        bindHolidayTooltips(panel);
+      }
+
+      // Render Console Tab
+      function renderConsole(items) {
+        const ref = state.focusDate;
+        const activeNow = items.filter(i => ref >= i.startDate && ref <= i.endDate);
+        const endingSoon = items
+          .filter(i => {
+            const left = diffDays(ref, i.endDate);
+            return left >= 0 && left <= 7 && ref >= i.startDate;
+          })
+          .sort((a, b) => a.endDate.localeCompare(b.endDate));
+        const startingSoon = items
+          .filter(i => {
+            const until = diffDays(ref, i.startDate);
+            return until > 0 && until <= 14;
+          })
+          .sort((a, b) => a.startDate.localeCompare(b.startDate));
+
+        const presets = [
+          { d: defaultFocusDate, label: "Сегодня (" + fmtRu(defaultFocusDate).slice(0,5) + ")" },
+          { d: "2026-09-01", label: "01.09 Старт осени" },
+          { d: "2026-10-12", label: "12.10 РК-1" },
+          { d: "2026-12-17", label: "17.12 Зимняя сессия" },
+          { d: "2027-01-18", label: "18.01 Старт весны" },
+          { d: "2027-05-11", label: "11.05 Весенняя сессия" },
+          { d: "2027-06-07", label: "07.06 Летний семестр" }
+        ];
+
+        const makeCard = (item, mode) => {
+          const cat = CATEGORY_META[item.category];
+          const total = diffDaysInclusive(item.startDate, item.endDate);
+          const passed = Math.max(1, Math.min(total, diffDaysInclusive(item.startDate, ref)));
+          const pctVal = Math.round((passed / total) * 100);
+          const daysLeft = diffDays(ref, item.endDate);
+          const daysUntil = diffDays(ref, item.startDate);
+
+          let statusLine = "";
+          if (mode === "active") {
+            statusLine = `День ${passed} из ${total} • Осталось ${daysLeft} дн. (${pctVal}%)`;
+          } else if (mode === "ending") {
+            statusLine = daysLeft === 0 ? "Завершается сегодня!" : `Завершается через ${daysLeft} дн. (${fmtRu(item.endDate)})`;
+          } else {
+            statusLine = `Начнётся через ${daysUntil} дн. (${fmtRu(item.startDate)})`;
+          }
+
+          return `
+            <div class="period-card" style="border-left-color:${cat.color};" data-item-id="${item.id}">
+              <div class="period-card-top">
+                <span style="font-weight:700;color:${cat.color};">${escapeHtml(LEVEL_META[item.level].short)}</span>
+                <span>${escapeHtml(item.cohortLabel)}</span>
+              </div>
+              <div class="period-card-title">${escapeHtml(item.title)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11.5px;color:var(--text-secondary);">
+                <span>${fmtRu(item.startDate)}–${fmtRu(item.endDate)}</span>
+                <span class="badge">${escapeHtml(item.weeksLabel)} нед.</span>
+                ${item.typoNote ? `<span class="badge badge-typo">⚠️ Опечатка</span>` : ""}
+              </div>
+              ${mode === "active" ? `
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pctVal}%;background:${cat.color};"></div>
+                </div>
+              ` : ""}
+              <div style="font-size:11.5px;font-weight:600;color:${mode === "ending" ? "var(--cat-fx)" : "var(--text-muted)"};">${statusLine}</div>
+            </div>
+          `;
+        };
+
+        const holidaysAhead = HOLIDAYS_DATA.filter(h => {
+          const d = diffDays(ref, h.transferDate || h.endDate);
+          return d >= 0 && d <= 21;
+        });
+
+        const panel = document.getElementById("mainPanel");
+        panel.innerHTML = `
+          <div class="console-wrap">
+            <div class="date-bar">
+              <label style="font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;">
+                Контрольная дата:
+                <input id="consoleDateInput" class="input" style="width:auto;" type="date" min="${YEAR_START}" max="${YEAR_END}" value="${ref}" />
+              </label>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${presets.map(p => `<button type="button" class="preset-btn ${p.d === ref ? "active" : ""}" data-preset="${p.d}">${p.label}</button>`).join("")}
+              </div>
+            </div>
+
+            ${holidaysAhead.length ? `
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <span style="font-size:12.5px;font-weight:700;">Ближайшие праздники РК (21 день):</span>
+                ${holidaysAhead.map(h => `<span class="badge badge-holiday">🎉 ${escapeHtml(h.displayDate)} — ${escapeHtml(h.title)}</span>`).join("")}
+              </div>
+            ` : ""}
+
+            <div class="console-columns">
+              <div class="console-col">
+                <div class="console-col-head">
+                  <span>🟢 Идёт на ${fmtRu(ref)}</span>
+                  <span class="badge">${activeNow.length}</span>
+                </div>
+                ${activeNow.length ? activeNow.map(i => makeCard(i, "active")).join("") : `<div class="empty-state">На выбранную дату активных процессов по фильтру нет.</div>`}
+              </div>
+
+              <div class="console-col">
+                <div class="console-col-head">
+                  <span>🟠 Завершается в ближайшие 7 дней</span>
+                  <span class="badge">${endingSoon.length}</span>
+                </div>
+                ${endingSoon.length ? endingSoon.map(i => makeCard(i, "ending")).join("") : `<div class="empty-state">В ближайшие 7 дней завершающихся процессов нет.</div>`}
+              </div>
+
+              <div class="console-col">
+                <div class="console-col-head">
+                  <span>🔵 Начнётся в ближайшие 14 дней</span>
+                  <span class="badge">${startingSoon.length}</span>
+                </div>
+                ${startingSoon.length ? startingSoon.map(i => makeCard(i, "starting")).join("") : `<div class="empty-state">В ближайшие 14 дней стартующих процессов нет.</div>`}
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("consoleDateInput").addEventListener("change", (e) => {
+          if (e.target.value) {
+            state.focusDate = e.target.value;
+            renderAll();
+          }
+        });
+        panel.querySelectorAll("[data-preset]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.focusDate = btn.getAttribute("data-preset");
+            renderAll();
+          });
+        });
+        bindItemInteractions(panel);
+      }
+
+      // Render Monthly Calendar Tab
+      function renderMonthly(items) {
+        const monthsList = [
+          { key: "2026-08", y: 2026, m: 7, name: "Август 2026" },
+          { key: "2026-09", y: 2026, m: 8, name: "Сентябрь 2026" },
+          { key: "2026-10", y: 2026, m: 9, name: "Октябрь 2026" },
+          { key: "2026-11", y: 2026, m: 10, name: "Ноябрь 2026" },
+          { key: "2026-12", y: 2026, m: 11, name: "Декабрь 2026" },
+          { key: "2027-01", y: 2027, m: 0, name: "Январь 2027" },
+          { key: "2027-02", y: 2027, m: 1, name: "Февраль 2027" },
+          { key: "2027-03", y: 2027, m: 2, name: "Март 2027" },
+          { key: "2027-04", y: 2027, m: 3, name: "Апрель 2027" },
+          { key: "2027-05", y: 2027, m: 4, name: "Май 2027" },
+          { key: "2027-06", y: 2027, m: 5, name: "Июнь 2027" },
+          { key: "2027-07", y: 2027, m: 6, name: "Июль 2027" },
+          { key: "2027-08", y: 2027, m: 7, name: "Август 2027" }
+        ];
+
+        const visibleMonths = state.monthFocus === "all"
+          ? monthsList
+          : monthsList.filter(x => x.key === state.monthFocus);
+
+        const gridItemsSource = state.hideLongOnMonthGrid
+          ? items.filter(i => !i.isLongPractice && !i.isSemesterSpan)
+          : items;
+
+        const monthsHtml = visibleMonths.map(mo => {
+          const firstDay = new Date(Date.UTC(mo.y, mo.m, 1));
+          const daysInMonth = new Date(Date.UTC(mo.y, mo.m + 1, 0)).getUTCDate();
+          const startWeekday = (firstDay.getUTCDay() + 6) % 7; // Mon=0..Sun=6
+          let cells = "";
+          for (let i = 0; i < startWeekday; i++) {
+            cells += `<div class="cal-day empty"></div>`;
+          }
+          for (let d = 1; d <= daysInMonth; d++) {
+            const iso = `${mo.y}-${String(mo.m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+            const wd = (startWeekday + d - 1) % 7;
+            const isWeekend = wd === 5 || wd === 6;
+            const hols = getHolidaysOnDate(iso);
+            const activeOnDay = gridItemsSource.filter(it => iso >= it.startDate && iso <= it.endDate);
+            const uniqueCats = [...new Set(activeOnDay.map(it => it.category))].slice(0, 6);
+
+            const classes = [
+              "cal-day",
+              isWeekend ? "is-weekend" : "",
+              hols.length ? "is-holiday" : "",
+              iso === state.focusDate ? "is-today" : "",
+              iso === state.selectedCalendarDay ? "is-selected" : ""
+            ].filter(Boolean).join(" ");
+
+            const dots = uniqueCats.map(c => `<span class="cal-dot" style="background:${CATEGORY_META[c].color};"></span>`).join("");
+
+            cells += `
+              <div class="${classes}" data-cal-day="${iso}" title="${fmtRu(iso)}: ${activeOnDay.length} проц.">
+                <div class="cal-day-num">
+                  <span>${d}</span>
+                  ${hols.length ? `<span style="font-size:10px;">🎉</span>` : ""}
+                </div>
+                <div class="cal-dots">${dots}</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="month-box">
+              <div class="month-title">
+                <span>${mo.name}</span>
+                <button type="button" class="preset-btn" style="padding:2px 7px;font-size:11px;" data-zoom-month="${state.monthFocus === mo.key ? "all" : mo.key}">
+                  ${state.monthFocus === mo.key ? "Все 13 мес." : "Увеличить"}
+                </button>
+              </div>
+              <div class="cal-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+              <div class="cal-days">${cells}</div>
+            </div>
+          `;
+        }).join("");
+
+        const selIso = state.selectedCalendarDay;
+        const selHolidays = getHolidaysOnDate(selIso);
+        const selItems = items.filter(it => selIso >= it.startDate && selIso <= it.endDate);
+
+        const inspectorHtml = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-size:11.5px;color:var(--text-muted);font-weight:600;text-transform:uppercase;">События на выбранный день</div>
+              <div style="font-size:16px;font-weight:700;">${fmtRu(selIso)}</div>
+            </div>
+            <span class="badge">${selItems.length}</span>
+          </div>
+          ${selHolidays.map(h => `
+            <div class="callout-warn" style="background:var(--holiday-bg);border-color:var(--holiday-border);color:var(--holiday-text);margin-bottom:10px;">
+              <strong>🎉 ${escapeHtml(h.title)}</strong><br/>
+              <span>${h.kind === "transfer" ? "Перенесённый выходной день: " : ""}${escapeHtml(h.note)}</span>
+            </div>
+          `).join("")}
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${selItems.length ? selItems.map(it => {
+              const cat = CATEGORY_META[it.category];
+              return `
+                <div class="period-card" style="border-left-color:${cat.color};" data-item-id="${it.id}">
+                  <div class="period-card-top">
+                    <span style="font-weight:700;color:${cat.color};">${escapeHtml(LEVEL_META[it.level].short)}</span>
+                    <span>${escapeHtml(it.cohortLabel)}</span>
+                  </div>
+                  <div class="period-card-title">${escapeHtml(it.title)}</div>
+                  <div style="font-size:11.5px;color:var(--text-muted);">
+                    ${fmtRu(it.startDate)}–${fmtRu(it.endDate)} (${escapeHtml(it.weeksLabel)} нед.)
+                    ${it.typoNote ? `<span class="badge badge-typo">⚠️ Опечатка</span>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("") : `<div class="empty-state">На ${fmtRu(selIso)} учебных периодов по фильтру нет.</div>`}
+          </div>
+        `;
+
+        const panel = document.getElementById("mainPanel");
+        panel.innerHTML = `
+          <div class="month-wrap">
+            <div class="month-controls">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <label style="font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+                  Месяц:
+                  <select id="selectMonthFocus" class="select" style="width:auto;padding:5px 10px;">
+                    <option value="all">Все 13 месяцев (Авг 2026 – Авг 2027)</option>
+                    ${monthsList.map(m => `<option value="${m.key}" ${state.monthFocus === m.key ? "selected" : ""}>${m.name}</option>`).join("")}
+                  </select>
+                </label>
+                <label style="font-size:12.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input id="chkHideLong" type="checkbox" ${state.hideLongOnMonthGrid ? "checked" : ""} />
+                  Скрыть сквозные годовые практики/НИР на точках сетки
+                </label>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);">Кликните по любому дню сетки для просмотра процессов</div>
+            </div>
+            <div class="month-layout">
+              <div class="months-grid ${state.monthFocus !== "all" ? "single-month" : ""}">${monthsHtml}</div>
+              <aside class="day-inspector">${inspectorHtml}</aside>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("selectMonthFocus").addEventListener("change", (e) => {
+          state.monthFocus = e.target.value;
+          renderMonthly(items);
+        });
+        document.getElementById("chkHideLong").addEventListener("change", (e) => {
+          state.hideLongOnMonthGrid = e.target.checked;
+          renderMonthly(items);
+        });
+        panel.querySelectorAll("[data-zoom-month]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.monthFocus = btn.getAttribute("data-zoom-month");
+            renderMonthly(items);
+          });
+        });
+        panel.querySelectorAll("[data-cal-day]").forEach(cell => {
+          cell.addEventListener("click", () => {
+            state.selectedCalendarDay = cell.getAttribute("data-cal-day");
+            renderMonthly(items);
+          });
+        });
+        bindItemInteractions(panel);
+      }
+
+      // Render Comparison Matrix & Registry Tab
+      function renderTable(items) {
+        const panel = document.getElementById("mainPanel");
+
+        const matrixRows = [
+          { section: "Осенний семестр" },
+          { key: "orient", label: "Ориентационные мероприятия (1 курс) и первичная регистрация" },
+          { key: "adddrop_aut", label: "Перерегистрация (add/drop) и корректировка ИУП" },
+          { key: "theory_aut", label: "Теоретическое обучение и выполнение НИР/ЭИРМ/НИРД" },
+          { key: "rk1_aut", label: "Рубежный контроль 1" },
+          { key: "rk2_aut", label: "Рубежный контроль 2" },
+          { key: "practice_aut", label: "Практики осеннего семестра" },
+          { key: "intern_aut", label: "Научная стажировка (выпускной курс)" },
+          { key: "practice_report_aut", label: "Сдача отчётов по практике" },
+          { key: "session_aut", label: "Промежуточная аттестация (и ГЭ История Казахстана)" },
+          { key: "acad_aut", label: "Академическая аттестация (зимний выпуск / ЗН)" },
+          { key: "fx_aut", label: "Пересдача FX осеннего семестра" },
+          { key: "iga_aut", label: "Итоговая аттестация (зимний выпуск / 5+ г.о.)" },
+          { key: "reg_spr", label: "Регистрация на весенний семестр" },
+          { key: "winter_hol", label: "Зимние каникулы" },
+
+          { section: "Весенний семестр" },
+          { key: "adddrop_spr", label: "Перерегистрация и корректировка ИУП" },
+          { key: "theory_spr", label: "Теоретическое обучение и выполнение НИР/ЭИРМ/НИРД" },
+          { key: "rk1_spr", label: "Рубежный контроль 1" },
+          { key: "rk2_spr", label: "Рубежный контроль 2" },
+          { key: "practice_spr", label: "Практики весеннего семестра" },
+          { key: "intern_spr", label: "Научная стажировка (выпускной курс)" },
+          { key: "practice_report_spr", label: "Сдача отчётов по практике" },
+          { key: "session_spr", label: "Промежуточная аттестация" },
+          { key: "fx_spr", label: "Пересдача FX весеннего семестра" },
+          { key: "acad_spr", label: "Академическая аттестация" },
+          { key: "iga_spr", label: "Итоговая аттестация (весенне-летний выпуск)" },
+          { key: "reg_next_year", label: "Регистрация на дисциплины 2027–2028 уч. года" },
+
+          { section: "Летний семестр и межсезонье" },
+          { key: "reg_summer", label: "Регистрация на дисциплины летнего семестра" },
+          { key: "summer_sem", label: "Летний семестр" },
+          { key: "summer_session", label: "Промежуточная аттестация летнего семестра" },
+          { key: "summer_hol", label: "Летние каникулы" },
+          { key: "aug_adddrop", label: "Августовская перерегистрация и корректировка ИУП" }
+        ];
+
+        let tableHtml = "";
+        if (state.tableSubmode === "matrix") {
+          const cols = [
+            { title: "Бакалавриат (1–3 к. / ТиПО / 1 к. ВО)", match: i => i.level === "bac" && i.streamCode === "A" },
+            { title: "Бакалавриат (Выпускной курс)", match: i => i.level === "bac" && i.streamCode === "B" },
+            { title: "Магистратура (Профильная)", match: i => i.level === "mag_prof" },
+            { title: "Магистратура (НПН)", match: i => i.level === "mag_npn" },
+            { title: "Докторантура", match: i => i.level === "phd" }
+          ];
+
+          const bodyRows = matrixRows.map(r => {
+            if (r.section) {
+              return `<tr class="section-divider"><td colspan="6">${escapeHtml(r.section)}</td></tr>`;
+            }
+            const tds = cols.map(c => {
+              const matches = CALENDAR_DATA.filter(i => i.matrixKey === r.key && c.match(i));
+              if (!matches.length) return `<td style="color:var(--text-muted);">—</td>`;
+              const content = matches.map(m => {
+                const cat = CATEGORY_META[m.category];
+                const dTxt = `${fmtRu(m.startDate)}–${fmtRu(m.endDate)}`;
+                return `
+                  <div class="matrix-cell-item" style="border-left-color:${cat.color};cursor:pointer;" data-item-id="${m.id}">
+                    <span style="font-weight:700;">${escapeHtml(dTxt)} <span style="font-weight:500;color:var(--text-muted);">(${escapeHtml(m.weeksLabel)} нед.)</span></span>
+                    ${m.milestoneStart ? `<span style="font-size:11px;color:var(--primary);">Рез.: ${fmtRu(m.milestoneStart)}–${fmtRu(m.milestoneEnd)}</span>` : ""}
+                    ${m.level !== "bac" ? `<span style="font-size:11px;color:var(--text-secondary);">${escapeHtml(m.cohortLabel)}</span>` : ""}
+                    ${m.typoNote ? `<span class="badge badge-typo" style="width:fit-content;">⚠️ Опечатка оригинала</span>` : ""}
+                  </div>
+                `;
+              }).join("");
+              return `<td>${content}</td>`;
+            }).join("");
+            return `<tr><td style="font-weight:600;">${escapeHtml(r.label)}</td>${tds}</tr>`;
+          }).join("");
+
+          tableHtml = `
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="min-width:220px;">Этап учебного процесса</th>
+                    ${cols.map(c => `<th>${escapeHtml(c.title)}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>${bodyRows}</tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          const rows = items.map(it => {
+            const cat = CATEGORY_META[it.category];
+            return `
+              <tr style="cursor:pointer;" data-item-id="${it.id}">
+                <td><strong>${escapeHtml(LEVEL_META[it.level].short)}</strong></td>
+                <td>${it.docSemester === "autumn" ? "Осень" : "Весна"}${it.season === "summer" ? " <span class='badge'>Лето</span>" : ""}</td>
+                <td>№${it.rowNumber}</td>
+                <td>
+                  <span class="cat-dot" style="display:inline-block;background:${cat.color};margin-right:6px;"></span>
+                  <strong>${escapeHtml(it.title)}</strong>
+                  ${it.typoNote ? `<div style="margin-top:4px;"><span class="badge badge-typo">⚠️ Опечатка: ${escapeHtml(it.rawPeriodText)}</span></div>` : ""}
+                  ${it.cohortNote ? `<div style="margin-top:4px;"><span class="badge badge-typo">⚠️ ${escapeHtml(it.cohortNote)}</span></div>` : ""}
+                </td>
+                <td>${escapeHtml(it.cohortLabel)}</td>
+                <td>${escapeHtml(it.weeksLabel)}</td>
+                <td style="white-space:nowrap;font-weight:600;">${fmtRu(it.startDate)}–${fmtRu(it.endDate)}</td>
+                <td style="color:var(--text-secondary);">${escapeHtml(it.rawPeriodText)}</td>
+              </tr>
+            `;
+          }).join("");
+
+          tableHtml = `
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Уровень</th>
+                    <th>Семестр</th>
+                    <th>№ п.п.</th>
+                    <th>Учебный процесс</th>
+                    <th>Контингент / Поток</th>
+                    <th>Нед.</th>
+                    <th>Нормализованный период</th>
+                    <th>Запись в документе</th>
+                  </tr>
+                </thead>
+                <tbody>${rows || `<tr><td colspan="8" class="empty-state">Нет строк по текущему фильтру</td></tr>`}</tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        panel.innerHTML = `
+          <div class="table-wrap">
+            <div class="submode-bar">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn ${state.tableSubmode === "matrix" ? "btn-primary" : ""}" data-submode="matrix">🔀 Матрица сравнения уровней</button>
+                <button type="button" class="btn ${state.tableSubmode === "registry" ? "btn-primary" : ""}" data-submode="registry">📑 Полный реестр (${items.length})</button>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);">Клик по любой ячейке или строке открывает детальную карточку</div>
+            </div>
+            ${tableHtml}
+          </div>
+        `;
+
+        panel.querySelectorAll("[data-submode]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.tableSubmode = btn.getAttribute("data-submode");
+            renderTable(items);
+          });
+        });
+        bindItemInteractions(panel);
+      }
+
+      // Render Holidays Footer
+      function renderHolidaysStrip() {
+        document.getElementById("holidaysStrip").innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="font-size:14px;">🎉 Праздничные дни РК и переносы выходных (2026–2027 учебный год)</strong>
+            <span style="font-size:12px;color:var(--text-muted);">Строго по перечню утверждённых академических календарей</span>
+          </div>
+          <div class="holidays-list">
+            ${HOLIDAYS_DATA.map(h => `
+              <div class="holiday-item">
+                <div style="font-weight:700;color:var(--holiday-text);">${escapeHtml(h.displayDate)}</div>
+                <div style="font-weight:600;margin-top:2px;">${escapeHtml(h.title)}</div>
+                ${h.transferDate ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(h.note)}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      // Tooltip & Modal interactions
+      const tooltipEl = document.getElementById("tooltip");
+
+      function bindItemInteractions(root) {
+        root.querySelectorAll("[data-item-id]").forEach(el => {
+          const id = el.getAttribute("data-item-id");
+          const item = CALENDAR_DATA.find(x => x.id === id);
+          if (!item) return;
+
+          el.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openItemModal(item);
+          });
+
+          if (el.classList.contains("gantt-bar") || el.classList.contains("gantt-milestone")) {
+            el.addEventListener("mouseenter", (e) => {
+              tooltipEl.innerHTML = `
+                <div style="font-weight:700;margin-bottom:3px;">${escapeHtml(LEVEL_META[item.level].name)} • ${escapeHtml(item.cohortLabel)}</div>
+                <div>${escapeHtml(item.title)}</div>
+                <div style="margin-top:4px;color:#93c5fd;font-weight:600;">${fmtRu(item.startDate)} – ${fmtRu(item.endDate)} (${escapeHtml(item.weeksLabel)} нед.)</div>
+                ${item.typoNote ? `<div style="margin-top:4px;color:#fcd34d;">⚠️ Есть опечатка в оригинале</div>` : ""}
+              `;
+              tooltipEl.style.display = "block";
+              moveTooltip(e);
+            });
+            el.addEventListener("mousemove", moveTooltip);
+            el.addEventListener("mouseleave", () => { tooltipEl.style.display = "none"; });
+          }
+        });
+      }
+
+      function bindHolidayTooltips(root) {
+        root.querySelectorAll("[data-holiday]").forEach(el => {
+          const h = HOLIDAYS_DATA.find(x => x.id === el.getAttribute("data-holiday"));
+          if (!h) return;
+          el.addEventListener("mouseenter", (e) => {
+            tooltipEl.innerHTML = `
+              <div style="font-weight:700;color:#fda4af;">🎉 ${escapeHtml(h.title)}</div>
+              <div style="margin-top:2px;">${escapeHtml(h.displayDate)}</div>
+              <div style="margin-top:2px;color:#cbd5e1;">${escapeHtml(h.note)}</div>
+            `;
+            tooltipEl.style.display = "block";
+            moveTooltip(e);
+          });
+          el.addEventListener("mousemove", moveTooltip);
+          el.addEventListener("mouseleave", () => { tooltipEl.style.display = "none"; });
+        });
+      }
+
+      function moveTooltip(e) {
+        const x = Math.min(window.innerWidth - 335, e.clientX + 14);
+        const y = Math.min(window.innerHeight - 130, e.clientY + 14);
+        tooltipEl.style.left = x + "px";
+        tooltipEl.style.top = y + "px";
+      }
+
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      function openItemModal(item) {
+        const cat = CATEGORY_META[item.category];
+        const calDays = diffDaysInclusive(item.startDate, item.endDate);
+        document.getElementById("modalBadges").innerHTML = `
+          <span class="badge" style="border-color:${cat.color};color:${cat.color};">${escapeHtml(cat.label)}</span>
+          <span class="badge">${escapeHtml(LEVEL_META[item.level].name)}</span>
+          <span class="badge">${item.docSemester === "autumn" ? "Осенний семестр" : "Весенний семестр"}, п. ${item.rowNumber}</span>
+          ${item.typoNote ? `<span class="badge badge-typo">⚠️ Опечатка в оригинале</span>` : ""}
+        `;
+        document.getElementById("modalTitle").textContent = item.title;
+
+        document.getElementById("modalBody").innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-kv">
+              <div class="k">Нормализованный период</div>
+              <div class="v">${fmtRu(item.startDate)} – ${fmtRu(item.endDate)}</div>
+            </div>
+            <div class="detail-kv">
+              <div class="k">Длительность</div>
+              <div class="v">${escapeHtml(item.weeksLabel)} нед. (${calDays} календар. дн.)</div>
+            </div>
+            <div class="detail-kv">
+              <div class="k">Контингент / Поток</div>
+              <div class="v">${escapeHtml(item.cohortLabel)}</div>
+            </div>
+            <div class="detail-kv">
+              <div class="k">Запись в документе</div>
+              <div class="v">${escapeHtml(item.rawPeriodText)}</div>
+            </div>
+          </div>
+          ${item.milestoneStart ? `
+            <div class="detail-kv" style="border-color:var(--primary-border);background:var(--primary-soft);">
+              <div class="k">Окно сдачи результатов (НИРД)</div>
+              <div class="v">${fmtRu(item.milestoneStart)} – ${fmtRu(item.milestoneEnd)}</div>
+            </div>
+          ` : ""}
+          ${item.typoNote ? `<div class="callout-warn"><strong>⚠️ Зафиксирована опечатка в утверждённом документе:</strong><br/>${escapeHtml(item.typoNote)}</div>` : ""}
+          ${item.cohortNote ? `<div class="callout-warn"><strong>⚠️ Примечание по формулировке набора:</strong><br/>${escapeHtml(item.cohortNote)}</div>` : ""}
+          <div style="font-size:12px;color:var(--text-muted);">Источник: ${escapeHtml(LEVEL_META[item.level].docTitle)}</div>
+        `;
+        modalBackdrop.classList.add("open");
+      }
+
+      document.getElementById("modalClose").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") modalBackdrop.classList.remove("open");
+      });
+
+      // Global filter controls
+      document.getElementById("filterLevel").addEventListener("change", (e) => {
+        state.level = e.target.value;
+        syncCohortSelect();
+        renderAll();
+      });
+
+      document.getElementById("filterCohort").addEventListener("change", (e) => {
+        state.cohort = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("filterSemester").addEventListener("change", (e) => {
+        state.semester = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("filterSearch").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("btnResetFilters").addEventListener("click", () => {
+        state.level = "all";
+        state.cohort = "all";
+        state.semester = "all";
+        state.search = "";
+        state.activeCategories = new Set(Object.keys(CATEGORY_META));
+        document.getElementById("filterLevel").value = "all";
+        syncCohortSelect();
+        document.getElementById("filterSemester").value = "all";
+        document.getElementById("filterSearch").value = "";
+        renderCategoryChips();
+        renderAll();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+          renderAll();
+        });
+      });
+
+      function renderAll() {
+        const items = getFilteredItems();
+        document.getElementById("resultCounter").textContent = `Показано записей: ${items.length} из ${CALENDAR_DATA.length}`;
+        renderKPIs(items);
+        if (state.tab === "gantt") renderGantt(items);
+        else if (state.tab === "console") renderConsole(items);
+        else if (state.tab === "monthly") renderMonthly(items);
+        else renderTable(items);
+      }
+
+      // Init
+      syncCohortSelect();
+      renderCategoryChips();
+      renderHolidaysStrip();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
